@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #11111a;
+  --ink-soft: #222232;
+  --ink-muted: #4a4a5e;
+  --paper: #fff9f0;
+  --paper-blush: #f5ebf0;
+  --white: #ffffff;
+  --lime: #d2ff00;
+  --pink: #ff1f7a;
+  --cyan: #00e5ff;
+  --orange: #ff6b00;
+  --violet: #7c3aed;
+
+  --border-width: 3px;
+  --radius-card: 18px;
+  --radius-pill: 9999px;
+  --shadow-sm: 3px 3px 0px var(--ink);
+  --shadow-md: 5px 5px 0px var(--ink);
+  --shadow-lg: 8px 8px 0px var(--ink);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-paper: var(--paper);
+  --color-paper-blush: var(--paper-blush);
+  --color-lime: var(--lime);
+  --color-pink: var(--pink);
+  --color-cyan: var(--cyan);
+  --color-orange: var(--orange);
+  --color-violet: var(--violet);
+
+  --font-display: var(--font-unbounded), system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-script: var(--font-caveat), cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Dotted editorial backgrounds */
+.bg-dots-paper {
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(17, 17, 26, 0.14) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+}
+
+.bg-dots-blush {
+  background-color: var(--paper-blush);
+  background-image: radial-gradient(rgba(17, 17, 26, 0.12) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+}
+
+.bg-dots-ink {
+  background-color: var(--ink);
+  background-image: radial-gradient(rgba(255, 249, 240, 0.14) 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
+}
+
+.bg-dots-cyan {
+  background-color: var(--cyan);
+  background-image: radial-gradient(rgba(17, 17, 26, 0.14) 1.25px, transparent 1.25px);
+  background-size: 16px 16px;
+}
+
+.bg-dots-pink {
+  background-color: var(--pink);
+  background-image: radial-gradient(rgba(17, 17, 26, 0.16) 1.25px, transparent 1.25px);
+  background-size: 16px 16px;
+}
+
+/* Brutalist / Sticker elevation utilities */
+.fest-border {
+  border: var(--border-width) solid var(--ink);
+}
+
+.fest-shadow-sm {
+  box-shadow: var(--shadow-sm);
+}
+
+.fest-shadow {
+  box-shadow: var(--shadow-md);
+}
+
+.fest-shadow-lg {
+  box-shadow: var(--shadow-lg);
+}
+
+.fest-shadow-lime {
+  box-shadow: 6px 6px 0px var(--lime);
+}
+
+.fest-shadow-cyan {
+  box-shadow: 6px 6px 0px var(--cyan);
+}
+
+.fest-shadow-pink {
+  box-shadow: 6px 6px 0px var(--pink);
+}
+
+/* Marquee animation */
+@keyframes fest-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-fest-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: fest-marquee 30s linear infinite;
+}
+
+.animate-fest-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fest-marquee {
+    animation: none;
+  }
+}
+
+/* Global accessible focus-visible polish */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2.5px solid var(--pink);
+  outline-offset: 2px;
+}
+
+/* Scoped custom cursor hiding only when CustomCursor activates on fine-pointer hover devices */
+html[data-custom-cursor="active"] body,
+html[data-custom-cursor="active"] a,
+html[data-custom-cursor="active"] button,
+html[data-custom-cursor="active"] [role="button"],
+html[data-custom-cursor="active"] label {
+  cursor: none !important;
+}
+
+html[data-custom-cursor="active"] input,
+html[data-custom-cursor="active"] textarea,
+html[data-custom-cursor="active"] select,
+html[data-custom-cursor="active"] [contenteditable="true"],
+html[data-custom-cursor="active"] [data-cursor="native"] {
+  cursor: auto !important;
+}
