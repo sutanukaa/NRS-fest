@@ -1,0 +1,199 @@
+import { cacheLife, cacheTag } from "next/cache";
+import { createSupabasePublicClient } from "@/lib/supabase/public";
+import { FESTIVAL_MOCK_DATA } from "@/data/festival-mock";
+import type { EventRow, FestivalContentRow } from "@/types/database";
+import type { FestivalEvent, FestivalSiteData } from "@/types/festival";
+
+export type DataSourceStatus = "live" | "empty" | "error";
+
+export interface PublicFestivalResult {
+  data: FestivalSiteData;
+  eventsStatus: DataSourceStatus;
+  contentStatus: DataSourceStatus;
+}
+
+function isPlainObject(val: unknown): val is Record<string, unknown> {
+  return typeof val === "object" && val !== null && !Array.isArray(val);
+}
+
+function mergeSection<T extends object>(fallback: T, stored: unknown): T {
+  if (!isPlainObject(stored)) return fallback;
+  return { ...fallback, ...stored } as T;
+}
+
+function formatEventDate(iso: string | null): string {
+  if (!iso) return "Schedule TBA";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "Schedule TBA";
+  return d.toLocaleDateString("en-IN", {
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+function mapEventRowToPublic(row: EventRow, index: number): FestivalEvent {
+  const isAcademic = row.category === "academic";
+  const academicThemes: FestivalEvent["artworkTheme"][] = ["cyan", "lime", "violet", "orange"];
+  const culturalThemes: FestivalEvent["artworkTheme"][] = ["pink", "cyan", "lime", "orange"];
+
+  const artworkTheme = isAcademic
+    ? academicThemes[index % academicThemes.length]
+    : culturalThemes[index % culturalThemes.length];
+
+  return {
+    id: row.id,
+    slug: row.slug,
+    title: row.title,
+    wing: row.category,
+    wingLabel: isAcademic ? "ACADEMIC" : "CULTURAL",
+    dateTime: formatEventDate(row.event_date),
+    venue: row.venue || "Venue TBA",
+    shortDescription:
+      row.description.length > 140
+        ? `${row.description.slice(0, 137)}...`
+        : row.description || "Details coming soon.",
+    fullDescription: row.description || "Full event details will be announced soon.",
+    teamSize: isAcademic ? "Academic Track" : "Cultural Track",
+    rules: [],
+    ctaColor: isAcademic ? (index % 2 === 0 ? "cyan" : "lime") : index % 2 === 0 ? "pink" : "orange",
+    iconName: isAcademic ? "brain" : "music",
+    artworkTheme,
+    posterUrl: row.poster_url,
+    registrationUrl: row.registration_url,
+    status: "published",
+  };
+}
+
+/**
+ * Cached server-side public data loader for the festival homepage.
+ * - Fetches only published events (enforced by query + RLS).
+ * - Fetches public festival_content sections.
+ * - Distinguishes between an empty database and a failed request.
+ */
+export async function getPublicFestivalData(): Promise<PublicFestivalResult> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("festival-public");
+
+  try {
+    const supabase = createSupabasePublicClient();
+
+    const [
+      { data: dbEvents, error: eventsError },
+      { data: dbContent, error: contentError },
+    ] = await Promise.all([
+      supabase
+        .from("events")
+        .select("*")
+        .eq("status", "published")
+        .order("event_date", { ascending: true, nullsFirst: false })
+        .order("created_at", { ascending: false })
+        .returns<EventRow[]>(),
+      supabase
+        .from("festival_content")
+        .select("id, section_key, content, updated_at")
+        .returns<FestivalContentRow[]>(),
+    ]);
+
+    const contentMap = new Map<string, Record<string, unknown>>();
+    if (!contentError && dbContent) {
+      for (const row of dbContent) {
+        if (isPlainObject(row.content)) {
+          contentMap.set(row.section_key, row.content);
+        }
+      }
+    }
+
+    const brandRaw = contentMap.get("brand");
+    const brand = mergeSection(FESTIVAL_MOCK_DATA.brand, brandRaw?.brand ?? brandRaw);
+    const navigation = Array.isArray(brandRaw?.navigation)
+      ? (brandRaw.navigation as FestivalSiteData["navigation"])
+      : FESTIVAL_MOCK_DATA.navigation;
+    const marquee = Array.isArray(brandRaw?.marquee)
+      ? (brandRaw.marquee as FestivalSiteData["marquee"])
+      : FESTIVAL_MOCK_DATA.marquee;
+    const footer = mergeSection(FESTIVAL_MOCK_DATA.footer, brandRaw?.footer);
+    const boxOfficeCta = mergeSection(
+      FESTIVAL_MOCK_DATA.boxOfficeCta,
+      brandRaw?.boxOfficeCta
+    );
+
+    const hero = mergeSection(FESTIVAL_MOCK_DATA.hero, contentMap.get("hero"));
+    const intro = mergeSection(FESTIVAL_MOCK_DATA.intro, contentMap.get("intro"));
+    const wingsSection = mergeSection(
+      FESTIVAL_MOCK_DATA.wingsSection,
+      contentMap.get("wings")
+    );
+    const scrapbookSection = mergeSection(
+      FESTIVAL_MOCK_DATA.scrapbookSection,
+      contentMap.get("scrapbook")
+    );
+    const boxOfficeSection = mergeSection(
+      FESTIVAL_MOCK_DATA.boxOfficeSection,
+      contentMap.get("box_office")
+    );
+    const contactSection = mergeSection(
+      FESTIVAL_MOCK_DATA.contactSection,
+      contentMap.get("contact")
+    );
+    const lineupMeta = mergeSection(
+      {
+        pillLabel: FESTIVAL_MOCK_DATA.lineupSection.pillLabel,
+        headline: FESTIVAL_MOCK_DATA.lineupSection.headline,
+      },
+      contentMap.get("lineup")
+    );
+
+    let eventsStatus: DataSourceStatus = "live";
+    let events: FestivalEvent[] = [];
+
+    if (eventsError) {
+      eventsStatus = "error";
+      events = FESTIVAL_MOCK_DATA.lineupSection.events;
+    } else if (!dbEvents || dbEvents.length === 0) {
+      // Never silently replace a successful empty DB result with mock events
+      eventsStatus = "empty";
+      events = [];
+    } else {
+      eventsStatus = "live";
+      events = dbEvents.map(mapEventRowToPublic);
+    }
+
+    const contentStatus: DataSourceStatus = contentError
+      ? "error"
+      : contentMap.size > 0
+      ? "live"
+      : "empty";
+
+    return {
+      data: {
+        brand,
+        navigation,
+        boxOfficeCta,
+        hero,
+        marquee,
+        intro,
+        wingsSection,
+        lineupSection: {
+          pillLabel: lineupMeta.pillLabel,
+          headline: lineupMeta.headline,
+          events,
+        },
+        scrapbookSection,
+        boxOfficeSection,
+        contactSection,
+        footer,
+      },
+      eventsStatus,
+      contentStatus,
+    };
+  } catch {
+    return {
+      data: FESTIVAL_MOCK_DATA,
+      eventsStatus: "error",
+      contentStatus: "error",
+    };
+  }
+}

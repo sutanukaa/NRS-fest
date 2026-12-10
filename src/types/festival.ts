@@ -38,11 +38,19 @@ export interface IntroHighlightCard {
   iconName: "stethoscope" | "landmark" | "sparkles";
 }
 
+export interface IntroStat {
+  value: number;
+  suffix?: string;
+  label: string;
+  bgClass?: string;
+}
+
 export interface IntroContent {
   pillLabel: string;
   headlineLines: string[];
   description: string;
   highlightedBrand: string;
+  stats?: IntroStat[];
   cards: IntroHighlightCard[];
 }
 
@@ -73,6 +81,8 @@ export interface FestivalEvent {
   ctaColor: "cyan" | "lime" | "pink" | "orange";
   iconName: "brain" | "scissors" | "microscope" | "compass" | "music" | "shirt" | "flame" | "star";
   artworkTheme: "cyan" | "pink" | "lime" | "orange" | "violet";
+  posterUrl?: string | null;
+  registrationUrl?: string | null;
   status: "published" | "draft";
 }
 
@@ -82,6 +92,7 @@ export interface ScrapbookEntry {
   tag: string;
   title: string;
   caption: string;
+  imageUrl?: string | null;
   tapeColor: "lime" | "cyan" | "pink" | "orange";
   badgeText?: string;
   isVideo?: boolean;

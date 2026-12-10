@@ -176,22 +176,31 @@ export function ScrapbookSection({
 
                   {/* Memory Photo Frame */}
                   <div className="relative mt-2 h-44 w-full overflow-hidden rounded-xl fest-border">
-                    <div
-                      className={`flex h-full w-full items-center justify-center bg-gradient-to-br p-3 transition-transform duration-300 ease-out group-hover:scale-105 ${FRAME_GRADIENT[entry.artworkTheme]}`}
-                    >
-                      {entry.isVideo ? (
-                        <div className="flex h-14 w-14 items-center justify-center rounded-full fest-border bg-pink text-white fest-shadow-sm transition-transform duration-200 group-hover:scale-110">
-                          <Play className="h-6 w-6 fill-white" aria-hidden="true" />
-                        </div>
-                      ) : (
-                        <div className="flex flex-col items-center gap-1.5 text-white/80 transition-transform duration-200 group-hover:scale-105">
-                          <Camera className="h-8 w-8" aria-hidden="true" />
-                          <span className="text-[10px] font-bold uppercase tracking-widest">
-                            Archive Frame (Demo)
-                          </span>
-                        </div>
-                      )}
-                    </div>
+                    {entry.imageUrl ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={entry.imageUrl}
+                        alt={entry.title}
+                        className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+                      />
+                    ) : (
+                      <div
+                        className={`flex h-full w-full items-center justify-center bg-gradient-to-br p-3 transition-transform duration-300 ease-out group-hover:scale-105 ${FRAME_GRADIENT[entry.artworkTheme]}`}
+                      >
+                        {entry.isVideo ? (
+                          <div className="flex h-14 w-14 items-center justify-center rounded-full fest-border bg-pink text-white fest-shadow-sm transition-transform duration-200 group-hover:scale-110">
+                            <Play className="h-6 w-6 fill-white" aria-hidden="true" />
+                          </div>
+                        ) : (
+                          <div className="flex flex-col items-center gap-1.5 text-white/80 transition-transform duration-200 group-hover:scale-105">
+                            <Camera className="h-8 w-8" aria-hidden="true" />
+                            <span className="text-[10px] font-bold uppercase tracking-widest">
+                              Archive Frame (Demo)
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                    )}
 
                     <span className="pointer-events-none absolute left-2.5 top-2.5 rounded-md fest-border bg-ink px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-lime">
                       {entry.tag}
@@ -258,20 +267,31 @@ export function ScrapbookSection({
                 {selectedMemory.tag}
               </span>
 
-              <div
-                className={`mt-4 flex h-52 items-center justify-center rounded-2xl fest-border bg-gradient-to-br ${FRAME_GRADIENT[selectedMemory.artworkTheme]}`}
-              >
-                <div className="flex flex-col items-center gap-2 text-white">
-                  {selectedMemory.isVideo ? (
-                    <Film className="h-10 w-10 text-lime" aria-hidden="true" />
-                  ) : (
-                    <Camera className="h-10 w-10 text-cyan" aria-hidden="true" />
-                  )}
-                  <span className="text-xs font-bold uppercase tracking-wider">
-                    Placeholder Media Asset
-                  </span>
+              {selectedMemory.imageUrl ? (
+                <div className="mt-4 overflow-hidden rounded-2xl fest-border">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={selectedMemory.imageUrl}
+                    alt={selectedMemory.title}
+                    className="h-56 w-full object-cover"
+                  />
                 </div>
-              </div>
+              ) : (
+                <div
+                  className={`mt-4 flex h-52 items-center justify-center rounded-2xl fest-border bg-gradient-to-br ${FRAME_GRADIENT[selectedMemory.artworkTheme]}`}
+                >
+                  <div className="flex flex-col items-center gap-2 text-white">
+                    {selectedMemory.isVideo ? (
+                      <Film className="h-10 w-10 text-lime" aria-hidden="true" />
+                    ) : (
+                      <Camera className="h-10 w-10 text-cyan" aria-hidden="true" />
+                    )}
+                    <span className="text-xs font-bold uppercase tracking-wider">
+                      Placeholder Media Asset
+                    </span>
+                  </div>
+                </div>
+              )}
 
               <h3 id="memory-modal-title" className="mt-4 font-display text-xl font-black text-ink">
                 {selectedMemory.title}

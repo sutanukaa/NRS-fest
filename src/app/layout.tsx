@@ -26,9 +26,9 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "FESTIVAL '26 (Demo) — Campus Cultural & Academic Fest",
+  title: "ECSTACY '26 — NRSMCH Kolkata",
   description:
-    "Promotional festival homepage prototype with configurable sections, event lineup, scrapbook archive, and box office passes.",
+    "ECSTACY '26 — Nil Ratan Sircar Medical College & Hospital, Kolkata.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

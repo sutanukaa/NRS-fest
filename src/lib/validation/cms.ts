@@ -1,0 +1,90 @@
+import { z } from "zod";
+
+export const ALLOWED_IMAGE_MIME_TYPES = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/gif",
+] as const;
+
+export const MAX_MEDIA_FILE_BYTES = 5 * 1024 * 1024; // 5 MB
+
+export const eventSchema = z.object({
+  title: z
+    .string()
+    .trim()
+    .min(2, "Title must be at least 2 characters.")
+    .max(160, "Title must be 160 characters or fewer."),
+  slug: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .regex(
+      /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+      "Slug may only contain lowercase letters, numbers, and hyphens."
+    ),
+  description: z.string().trim().max(4000, "Description is too long."),
+  category: z.enum(["academic", "cultural"]),
+  event_date: z
+    .string()
+    .trim()
+    .optional()
+    .transform((val) => (val ? val : null)),
+  venue: z.string().trim().max(200, "Venue is too long."),
+  poster_url: z
+    .string()
+    .trim()
+    .optional()
+    .transform((val) => (val ? val : null))
+    .refine(
+      (val) =>
+        val === null ||
+        val.startsWith("https://") ||
+        val.startsWith("http://") ||
+        val.startsWith("/"),
+      "Poster URL must be a valid http(s) URL or relative path."
+    ),
+  registration_url: z
+    .string()
+    .trim()
+    .optional()
+    .transform((val) => (val ? val : null))
+    .refine(
+      (val) =>
+        val === null ||
+        val.startsWith("https://") ||
+        val.startsWith("http://") ||
+        val.startsWith("#"),
+      "Registration URL must start with https://, http://, or #."
+    ),
+  status: z.enum(["draft", "published"]),
+});
+
+export const sectionContentSchema = z.object({
+  section_key: z
+    .string()
+    .trim()
+    .regex(/^[a-z0-9_]+$/, "Invalid section key."),
+  content_json: z.string().min(2, "Content JSON is required."),
+});
+
+export const adminInviteSchema = z.object({
+  email: z.string().trim().toLowerCase().email("Valid email address is required."),
+  role: z.enum(["admin", "super_admin"]),
+});
+
+export function sanitizeStorageFileName(originalName: string): string {
+  const cleaned = originalName
+    .toLowerCase()
+    .replace(/[^a-z0-9._-]/g, "-")
+    .replace(/-+/g, "-");
+  return cleaned || "upload.png";
+}
+
+export function slugifyTitle(title: string): string {
+  return title
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}

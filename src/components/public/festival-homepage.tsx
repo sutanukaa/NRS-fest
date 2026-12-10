@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { FestivalSiteData, WingId } from "@/types/festival";
+import type { DataSourceStatus } from "@/lib/public/festival-data";
 import { StickyNavbar } from "@/components/public/sticky-navbar";
 import { HeroSection } from "@/components/public/hero-section";
 import { MarqueeStrip } from "@/components/public/marquee-strip";
@@ -14,9 +15,10 @@ import { ContactFooter } from "@/components/public/contact-footer";
 
 interface FestivalHomepageProps {
   data: FestivalSiteData;
+  eventsStatus?: DataSourceStatus;
 }
 
-export function FestivalHomepage({ data }: FestivalHomepageProps) {
+export function FestivalHomepage({ data, eventsStatus = "live" }: FestivalHomepageProps) {
   const [lineupFilter, setLineupFilter] = useState<"all" | WingId>("all");
 
   return (
@@ -48,6 +50,7 @@ export function FestivalHomepage({ data }: FestivalHomepageProps) {
           pillLabel={data.lineupSection.pillLabel}
           headline={data.lineupSection.headline}
           events={data.lineupSection.events}
+          eventsStatus={eventsStatus}
           activeFilter={lineupFilter}
           onFilterChange={setLineupFilter}
         />

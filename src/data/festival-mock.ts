@@ -6,10 +6,10 @@ import type { FestivalSiteData } from "@/types/festival";
  */
 export const FESTIVAL_MOCK_DATA: FestivalSiteData = {
   brand: {
-    name: "FESTIVAL",
-    editionBadge: "'26 DEMO",
-    subtitle: "Campus Heritage • Placeholder Est.",
-    demoNotice: "DEMO PROTOTYPE — PLACEHOLDER CONTENT",
+    name: "ECSTACY",
+    editionBadge: "'26",
+    subtitle: "NRSMCH Kolkata • Est. 1873",
+    demoNotice: "ECSTACY '26 — NRSMCH KOLKATA",
   },
   navigation: [
     { id: "spirit", label: "Campus Spirit", href: "#campus-spirit" },
@@ -494,7 +494,7 @@ export const FESTIVAL_MOCK_DATA: FestivalSiteData = {
     policies: [
       { label: "Campus Code of Conduct (Demo)", href: "#contact-wall" },
       { label: "Pass Guidelines (Demo)", href: "#box-office" },
-      { label: "Admin CMS (Coming in Phase 3)", href: "#top" },
+      { label: "Admin CMS Login", href: "/admin/login" },
     ],
     copyrightNote: "© 2026 Festival Platform Prototype — Placeholder Content Only.",
   },

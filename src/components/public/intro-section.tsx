@@ -144,11 +144,25 @@ export function IntroSection({ intro }: IntroSectionProps) {
           </p>
         </motion.div>
 
-        {/* Count-Up Demo Stats Strip */}
+        {/* Count-Up Stats Strip (CMS-driven with defaults) */}
         <div className="mx-auto mt-9 grid max-w-2xl grid-cols-3 gap-3 sm:gap-5">
-          <CountUpStat target={4} label="Fest Days (Demo)" bgClass="bg-lime" />
-          <CountUpStat target={18} suffix="+" label="Events (Demo)" bgClass="bg-white" />
-          <CountUpStat target={5000} suffix="+" label="Crowd (Demo)" bgClass="bg-cyan" />
+          {(
+            intro.stats && intro.stats.length > 0
+              ? intro.stats
+              : [
+                  { value: 4, label: "Fest Days (Demo)", bgClass: "bg-lime" },
+                  { value: 18, suffix: "+", label: "Events (Demo)", bgClass: "bg-white" },
+                  { value: 5000, suffix: "+", label: "Crowd (Demo)", bgClass: "bg-cyan" },
+                ]
+          ).map((stat, idx) => (
+            <CountUpStat
+              key={`${stat.label}-${idx}`}
+              target={stat.value}
+              suffix={stat.suffix}
+              label={stat.label}
+              bgClass={stat.bgClass ?? (idx === 0 ? "bg-lime" : idx === 1 ? "bg-white" : "bg-cyan")}
+            />
+          ))}
         </div>
 
         {/* Collage Assembly Cards */}

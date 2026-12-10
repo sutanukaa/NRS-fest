@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import type { FestivalEvent, WingId } from "@/types/festival";
+import type { DataSourceStatus } from "@/lib/public/festival-data";
 import { Reveal } from "@/components/ui/reveal";
 import { StickerBadge } from "@/components/ui/fest-primitives";
 import { TiltSurface } from "@/components/ui/tilt-surface";
@@ -28,6 +29,7 @@ interface LineupSectionProps {
   pillLabel: string;
   headline: string;
   events: FestivalEvent[];
+  eventsStatus?: DataSourceStatus;
   activeFilter: FilterValue;
   onFilterChange: (filter: FilterValue) => void;
 }
@@ -78,6 +80,7 @@ export function LineupSection({
   pillLabel,
   headline,
   events,
+  eventsStatus = "live",
   activeFilter,
   onFilterChange,
 }: LineupSectionProps) {
@@ -159,13 +162,23 @@ export function LineupSection({
         </Reveal>
 
         {/* Event Poster Grid */}
+        {eventsStatus === "error" && (
+          <p className="mt-6 rounded-xl fest-border bg-orange/25 px-4 py-2.5 text-xs font-bold text-ink">
+            Could not reach live events database; showing fallback schedule.
+          </p>
+        )}
+
         {filteredEvents.length === 0 ? (
           <div className="mt-10 rounded-2xl fest-border bg-white p-10 text-center fest-shadow">
             <p className="font-display text-lg font-bold text-ink">
-              No published events in this track yet.
+              {eventsStatus === "empty"
+                ? "No published events yet."
+                : "No published events in this track yet."}
             </p>
             <p className="mt-2 text-sm text-ink-muted">
-              Switch filters or check back once organisers publish more events.
+              {eventsStatus === "empty"
+                ? "Publish events in the Admin CMS to display them here."
+                : "Switch filters or check back once organisers publish more events."}
             </p>
           </div>
         ) : (
@@ -225,16 +238,25 @@ export function LineupSection({
                     }}
                     className="relative h-44 overflow-hidden border-b-[3px] border-ink"
                   >
-                    <div
-                      className={`h-full w-full bg-gradient-to-br p-3.5 transition-transform duration-300 ease-out group-hover:scale-105 ${POSTER_THEMES[ev.artworkTheme]}`}
-                    >
+                    {ev.posterUrl ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={ev.posterUrl}
+                        alt={ev.title}
+                        className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+                      />
+                    ) : (
                       <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -bottom-6 -right-6 flex h-32 w-32 items-center justify-center rounded-full border-2 border-dashed border-white/25 bg-white/5 text-white/20 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110"
+                        className={`h-full w-full bg-gradient-to-br p-3.5 transition-transform duration-300 ease-out group-hover:scale-105 ${POSTER_THEMES[ev.artworkTheme]}`}
                       >
-                        <EventIcon name={ev.iconName} className="h-14 w-14" />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -bottom-6 -right-6 flex h-32 w-32 items-center justify-center rounded-full border-2 border-dashed border-white/25 bg-white/5 text-white/20 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110"
+                        >
+                          <EventIcon name={ev.iconName} className="h-14 w-14" />
+                        </div>
                       </div>
-                    </div>
+                    )}
 
                     <div className="pointer-events-none absolute inset-x-3.5 top-3.5 z-10 flex items-start justify-between">
                       <span
@@ -358,6 +380,17 @@ export function LineupSection({
                 {selectedEvent.title}
               </h3>
 
+              {selectedEvent.posterUrl && (
+                <div className="mt-4 overflow-hidden rounded-2xl fest-border">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={selectedEvent.posterUrl}
+                    alt={selectedEvent.title}
+                    className="h-48 w-full object-cover"
+                  />
+                </div>
+              )}
+
               <div className="mt-4 grid grid-cols-1 gap-2 rounded-xl fest-border bg-white p-3.5 text-xs font-bold text-ink sm:grid-cols-3">
                 <div className="flex items-center gap-1.5">
                   <Calendar className="h-4 w-4 text-pink" aria-hidden="true" />
@@ -377,22 +410,24 @@ export function LineupSection({
                 {selectedEvent.fullDescription}
               </p>
 
-              <div className="mt-5">
-                <h4 className="font-display text-xs font-extrabold uppercase tracking-wider text-ink">
-                  Rules & Guidelines (Demo)
-                </h4>
-                <ul className="mt-2 space-y-2">
-                  {selectedEvent.rules.map((rule) => (
-                    <li
-                      key={rule}
-                      className="flex items-start gap-2 text-xs font-medium text-ink-soft"
-                    >
-                      <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-pink" />
-                      <span>{rule}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {selectedEvent.rules.length > 0 && (
+                <div className="mt-5">
+                  <h4 className="font-display text-xs font-extrabold uppercase tracking-wider text-ink">
+                    Rules & Guidelines
+                  </h4>
+                  <ul className="mt-2 space-y-2">
+                    {selectedEvent.rules.map((rule) => (
+                      <li
+                        key={rule}
+                        className="flex items-start gap-2 text-xs font-medium text-ink-soft"
+                      >
+                        <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-pink" />
+                        <span>{rule}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               <div className="mt-6 flex flex-wrap justify-end gap-3">
                 <button
@@ -402,14 +437,28 @@ export function LineupSection({
                 >
                   Close
                 </button>
-                <a
-                  href="#box-office"
-                  onClick={() => setSelectedEvent(null)}
-                  className="inline-flex items-center gap-2 rounded-xl fest-border bg-lime px-5 py-2.5 font-display text-xs font-extrabold uppercase text-ink fest-shadow-sm transition-transform hover:-translate-y-0.5 active:scale-95"
-                >
-                  <span>Go to Box Office</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
+                {selectedEvent.registrationUrl &&
+                selectedEvent.registrationUrl.startsWith("http") ? (
+                  <a
+                    href={selectedEvent.registrationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setSelectedEvent(null)}
+                    className="inline-flex items-center gap-2 rounded-xl fest-border bg-lime px-5 py-2.5 font-display text-xs font-extrabold uppercase text-ink fest-shadow-sm transition-transform hover:-translate-y-0.5 active:scale-95"
+                  >
+                    <span>Register</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                ) : (
+                  <a
+                    href={selectedEvent.registrationUrl || "#box-office"}
+                    onClick={() => setSelectedEvent(null)}
+                    className="inline-flex items-center gap-2 rounded-xl fest-border bg-lime px-5 py-2.5 font-display text-xs font-extrabold uppercase text-ink fest-shadow-sm transition-transform hover:-translate-y-0.5 active:scale-95"
+                  >
+                    <span>Go to Box Office</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
               </div>
             </motion.div>
           </motion.div>
