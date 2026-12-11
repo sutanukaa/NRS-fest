@@ -7,6 +7,7 @@ import type { HeroContent } from "@/types/festival";
 import { SparkleStar } from "@/components/ui/reveal";
 import { StickerBadge } from "@/components/ui/fest-primitives";
 import { Magnetic } from "@/components/ui/magnetic";
+import { CountdownTimer } from "@/components/public/countdown-timer";
 
 interface HeroSectionProps {
   hero: HeroContent;
@@ -75,9 +76,11 @@ export function HeroSection({ hero }: HeroSectionProps) {
               <Zap className="h-3.5 w-3.5 text-lime" aria-hidden="true" />
               <span>{hero.dateLocationBadge}</span>
             </StickerBadge>
-            <StickerBadge variant="orange" tilt="left">
-              <span>{hero.secondaryBadge}</span>
-            </StickerBadge>
+            {hero.secondaryBadge && (
+              <StickerBadge variant="orange" tilt="left">
+                <span>{hero.secondaryBadge}</span>
+              </StickerBadge>
+            )}
           </motion.div>
 
           {/* Line-by-line Clipping Mask Headline Reveal */}
@@ -172,6 +175,20 @@ export function HeroSection({ hero }: HeroSectionProps) {
               </motion.a>
             </Magnetic>
           </motion.div>
+
+          {/* Countdown to Jan 7 */}
+          {hero.countdownTargetIso && (
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.56, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <CountdownTimer
+                targetIso={hero.countdownTargetIso}
+                label={hero.countdownLabel}
+              />
+            </motion.div>
+          )}
         </div>
 
         {/* Right Artwork Column with subtle scroll depth */}

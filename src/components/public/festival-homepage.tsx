@@ -67,11 +67,9 @@ export function FestivalHomepage({ data, eventsStatus = "live" }: FestivalHomepa
           pillLabel={data.boxOfficeSection.pillLabel}
           headline={data.boxOfficeSection.headline}
           subtitle={data.boxOfficeSection.subtitle}
-          salesEnabled={data.boxOfficeSection.salesEnabled}
           salesNotice={data.boxOfficeSection.salesNotice}
           tiers={data.boxOfficeSection.tiers}
-          competitions={data.boxOfficeSection.competitions}
-          defaultCollegePlaceholder={data.boxOfficeSection.defaultCollegePlaceholder}
+          treasurers={data.boxOfficeSection.treasurers}
         />
 
         <ContactFooter

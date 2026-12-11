@@ -38,13 +38,13 @@ export function ScrapbookSection({
   editions,
   entries,
 }: ScrapbookSectionProps) {
-  const [activeEdition, setActiveEdition] = useState<string>(editions[0] ?? "ALL EDITIONS");
+  const [activeEdition, setActiveEdition] = useState<string>(editions[0] ?? "ALL MEMORIES");
   const [selectedMemory, setSelectedMemory] = useState<ScrapbookEntry | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
   const visibleEntries =
-    activeEdition === "ALL EDITIONS"
+    activeEdition === editions[0] || activeEdition.startsWith("ALL")
       ? entries
       : entries.filter((entry) => entry.edition === activeEdition);
 

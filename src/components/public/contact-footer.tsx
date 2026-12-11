@@ -106,6 +106,30 @@ export function ContactFooter({
                     {contactSection.venueAddress}
                   </p>
                 </div>
+
+                {/* Small Venue Map: NRSMCH Academic Building */}
+                <div className="overflow-hidden rounded-2xl fest-border bg-white fest-shadow-sm">
+                  <div className="flex items-center justify-between border-b-2 border-ink bg-lime px-3.5 py-2">
+                    <span className="font-display text-[11px] font-black uppercase text-ink">
+                      Main Venue: NRSMCH Academic Building
+                    </span>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=Academic+Building+NRS+Medical+College+138+AJC+Bose+Road+Kolkata"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[11px] font-extrabold underline text-ink hover:text-pink"
+                    >
+                      Open Map
+                    </a>
+                  </div>
+                  <iframe
+                    title="NRSMCH Academic Building Map"
+                    src="https://maps.google.com/maps?q=Academic+Building,+NRS+Medical+College,+138+AJC+Bose+Road,+Kolkata&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="h-44 w-full border-0"
+                  />
+                </div>
               </div>
             </Reveal>
           </div>

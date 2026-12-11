@@ -166,7 +166,13 @@ export function IntroSection({ intro }: IntroSectionProps) {
         </div>
 
         {/* Collage Assembly Cards */}
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-7">
+        <div
+          className={`mt-12 grid grid-cols-1 gap-6 lg:gap-7 ${
+            intro.cards.length === 2
+              ? "mx-auto max-w-4xl md:grid-cols-2"
+              : "md:grid-cols-3"
+          }`}
+        >
           {intro.cards.map((card, index) => {
             const motionCfg = cardEntrances[index] ?? cardEntrances[1];
 

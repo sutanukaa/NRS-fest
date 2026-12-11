@@ -10,7 +10,9 @@ export interface NavItem {
 
 export interface HeroContent {
   dateLocationBadge: string;
-  secondaryBadge: string;
+  secondaryBadge?: string;
+  countdownTargetIso?: string;
+  countdownLabel?: string;
   headlineLines: [string, string, string];
   presenterLine: string;
   description: string;
@@ -120,6 +122,14 @@ export interface ContactPerson {
   accent: "pink" | "cyan" | "lime";
 }
 
+export interface TreasurerContact {
+  id: string;
+  name: string;
+  role: string;
+  phone: string;
+  note?: string;
+}
+
 export interface FestivalSiteData {
   brand: {
     name: string;
@@ -157,6 +167,7 @@ export interface FestivalSiteData {
     salesEnabled: boolean;
     salesNotice: string;
     tiers: PassTier[];
+    treasurers?: TreasurerContact[];
     competitions: string[];
     defaultCollegePlaceholder: string;
   };
