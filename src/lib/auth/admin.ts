@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { AdminUserRow } from "@/types/database";
 
@@ -19,6 +20,11 @@ export async function getAdminSession(): Promise<{
   session?: VerifiedAdminSession;
   email?: string;
 }> {
+  try {
+    await connection();
+  } catch {
+    // connection() is only needed during Server Component rendering, not Server Actions
+  }
   const supabase = await createSupabaseServerClient();
   const {
     data: { user },

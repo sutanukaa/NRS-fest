@@ -73,6 +73,17 @@ export const adminInviteSchema = z.object({
   role: z.enum(["admin", "super_admin"]),
 });
 
+export const scrapbookUploadSchema = z.object({
+  title: z
+    .string()
+    .trim()
+    .min(2, "Title must be at least 2 characters.")
+    .max(160, "Title must be 160 characters or fewer."),
+  caption: z.string().trim().max(1000, "Caption is too long."),
+  category: z.enum(["ACADEMIA", "CULTURAL"]),
+  year_group: z.enum(["2026", "older"]),
+});
+
 export function sanitizeStorageFileName(originalName: string): string {
   const cleaned = originalName
     .toLowerCase()

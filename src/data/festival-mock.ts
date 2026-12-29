@@ -165,16 +165,16 @@ export const FESTIVAL_MOCK_DATA: FestivalSiteData = {
     treasurers: [
       {
         id: "tr-1",
-        name: "Treasurer Placeholder 1",
+        name: "Fest Treasurer 1",
         role: "Festival Treasurer (NRSMC Festival Committee)",
-        phone: "+91 00000 00001 (Placeholder)",
+        phone: "+91 76673 78163",
         note: "Contact for Total Pass & Mediquerium Pass issuance",
       },
       {
         id: "tr-2",
-        name: "Treasurer Placeholder 2",
+        name: "Fest Treasurer 2",
         role: "Co-Treasurer (NRSMC Festival Committee)",
-        phone: "+91 00000 00002 (Placeholder)",
+        phone: "+91 86952 49852",
         note: "Contact for pass queries & group registrations",
       },
     ],
@@ -190,19 +190,19 @@ export const FESTIVAL_MOCK_DATA: FestivalSiteData = {
       {
         id: "ct-1",
         initials: "U1",
-        role: "Union Coordinator (Placeholder)",
-        name: "Union Placeholder 1",
+        role: "Union Coordinator",
+        name: "Union Coordinator 1",
         org: "NRSMC Students' Union",
-        phone: "+91 00000 00001 (Placeholder)",
+        phone: "+91 62943 44029",
         accent: "pink",
       },
       {
         id: "ct-2",
         initials: "U2",
-        role: "Mediquerium Desk (Placeholder)",
-        name: "Union Placeholder 2",
+        role: "Mediquerium Desk",
+        name: "Union Coordinator 2",
         org: "NRSMC Academic Wing",
-        phone: "+91 00000 00002 (Placeholder)",
+        phone: "+91 62005 24892",
         accent: "cyan",
       },
     ],
@@ -221,6 +221,26 @@ export const FESTIVAL_MOCK_DATA: FestivalSiteData = {
   footer: {
     tagline:
       "ECSTACY & Mediquerium — Official 5-day annual fest of Nil Ratan Sircar Medical College & Hospital, Kolkata (Jan 7–11).",
+    socials: [
+      {
+        id: "soc-whatsapp",
+        platform: "whatsapp",
+        label: "WhatsApp Channel",
+        href: "https://whatsapp.com/channel/0029Vb9R7GSBFLgRT1tUH80X",
+      },
+      {
+        id: "soc-instagram",
+        platform: "instagram",
+        label: "Instagram",
+        href: "https://www.instagram.com/ecstasy_nrsmc26?dmpr=MXF2cnh5d3c3aWgwYw==",
+      },
+      {
+        id: "soc-facebook",
+        platform: "facebook",
+        label: "Facebook",
+        href: "https://www.facebook.com/festember24/",
+      },
+    ],
     quickLinks: [
       { id: "f-spirit", label: "NRS Spirit", href: "#campus-spirit" },
       { id: "f-wings", label: "2 Wings", href: "#festival-wings" },

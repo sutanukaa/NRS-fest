@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { ShieldCheck } from "lucide-react";
 import { getAdminSession } from "@/lib/auth/admin";
 import { GoogleLoginButton } from "@/components/admin/google-login-button";
@@ -11,6 +12,7 @@ async function LoginContent({
 }: {
   searchParams: Promise<{ error?: string; next?: string }>;
 }) {
+  await connection();
   const sessionResult = await getAdminSession();
   if (sessionResult.status === "authorized") {
     redirect("/admin");

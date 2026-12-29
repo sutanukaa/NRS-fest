@@ -49,3 +49,18 @@ export interface MediaAssetRow {
   size_bytes: number;
   created_at: string;
 }
+
+export type ScrapbookCategory = "ACADEMIA" | "CULTURAL";
+export type ScrapbookYearGroup = "2026" | "older";
+
+export interface ScrapbookEntryRow {
+  id: string;
+  title: string;
+  caption: string;
+  category: ScrapbookCategory;
+  year_group: ScrapbookYearGroup;
+  image_url: string;
+  storage_path: string | null;
+  status: EventStatus;
+  created_at: string;
+}

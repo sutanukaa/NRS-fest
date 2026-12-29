@@ -91,6 +91,7 @@ export interface FestivalEvent {
 export interface ScrapbookEntry {
   id: string;
   edition: string;
+  yearGroup?: "2026" | "older";
   tag: string;
   title: string;
   caption: string;
@@ -184,6 +185,12 @@ export interface FestivalSiteData {
   };
   footer: {
     tagline: string;
+    socials?: {
+      id: string;
+      platform: "whatsapp" | "instagram" | "facebook";
+      label: string;
+      href: string;
+    }[];
     quickLinks: NavItem[];
     policies: { label: string; href: string }[];
     copyrightNote: string;

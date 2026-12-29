@@ -1,11 +1,13 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { ShieldAlert } from "lucide-react";
 import { getAdminSession } from "@/lib/auth/admin";
 import { signOutAction } from "@/app/admin/actions";
 
 async function DeniedContent() {
+  await connection();
   const result = await getAdminSession();
   if (result.status === "unauthenticated") {
     redirect("/admin/login");

@@ -1,8 +1,8 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { createSupabasePublicClient } from "@/lib/supabase/public";
 import { FESTIVAL_MOCK_DATA } from "@/data/festival-mock";
-import type { EventRow, FestivalContentRow } from "@/types/database";
-import type { FestivalEvent, FestivalSiteData } from "@/types/festival";
+import type { EventRow, FestivalContentRow, ScrapbookEntryRow } from "@/types/database";
+import type { FestivalEvent, FestivalSiteData, ScrapbookEntry } from "@/types/festival";
 
 export type DataSourceStatus = "live" | "empty" | "error";
 
@@ -83,6 +83,7 @@ export async function getPublicFestivalData(): Promise<PublicFestivalResult> {
     const [
       { data: dbEvents, error: eventsError },
       { data: dbContent, error: contentError },
+      { data: dbScrapbook, error: scrapbookError },
     ] = await Promise.all([
       supabase
         .from("events")
@@ -95,6 +96,12 @@ export async function getPublicFestivalData(): Promise<PublicFestivalResult> {
         .from("festival_content")
         .select("id, section_key, content, updated_at")
         .returns<FestivalContentRow[]>(),
+      supabase
+        .from("scrapbook_entries")
+        .select("*")
+        .eq("status", "published")
+        .order("created_at", { ascending: false })
+        .returns<ScrapbookEntryRow[]>(),
     ]);
 
     const contentMap = new Map<string, Record<string, unknown>>();
@@ -126,10 +133,32 @@ export async function getPublicFestivalData(): Promise<PublicFestivalResult> {
       FESTIVAL_MOCK_DATA.wingsSection,
       contentMap.get("wings")
     );
-    const scrapbookSection = mergeSection(
+    const scrapbookBase = mergeSection(
       FESTIVAL_MOCK_DATA.scrapbookSection,
       contentMap.get("scrapbook")
     );
+
+    const tapeColors: ScrapbookEntry["tapeColor"][] = ["cyan", "pink", "lime", "orange"];
+    const artworkThemes: ScrapbookEntry["artworkTheme"][] = ["cyan", "ink", "orange", "pink", "lime"];
+
+    const scrapbookSection =
+      !scrapbookError && dbScrapbook && dbScrapbook.length > 0
+        ? {
+            ...scrapbookBase,
+            editions: ["ACADEMIA", "CULTURAL"],
+            entries: dbScrapbook.map((row, idx): ScrapbookEntry => ({
+              id: row.id,
+              edition: row.category,
+              yearGroup: row.year_group,
+              tag: `${row.category} • ${row.year_group === "older" ? "OLDER" : "2026"}`,
+              title: row.title,
+              caption: row.caption,
+              imageUrl: row.image_url,
+              tapeColor: tapeColors[idx % tapeColors.length],
+              artworkTheme: artworkThemes[idx % artworkThemes.length],
+            })),
+          }
+        : scrapbookBase;
     const boxOfficeSection = mergeSection(
       FESTIVAL_MOCK_DATA.boxOfficeSection,
       contentMap.get("box_office")

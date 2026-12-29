@@ -39,11 +39,17 @@ export function ScrapbookSection({
   entries,
 }: ScrapbookSectionProps) {
   const [activeEdition, setActiveEdition] = useState<string>(editions[0] ?? "ACADEMIA");
+  const [activeYear, setActiveYear] = useState<"ALL" | "2026" | "older">("ALL");
   const [selectedMemory, setSelectedMemory] = useState<ScrapbookEntry | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  const visibleEntries = entries.filter((entry) => entry.edition === activeEdition);
+  const visibleEntries = entries.filter((entry) => {
+    const matchesEdition = entry.edition === activeEdition;
+    const entryYear = entry.yearGroup ?? "2026";
+    const matchesYear = activeYear === "ALL" || entryYear === activeYear;
+    return matchesEdition && matchesYear;
+  });
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -110,9 +116,51 @@ export function ScrapbookSection({
               );
             })}
           </div>
+          {/* Year Filter Pills (2026 / Older) */}
+          <div
+            role="tablist"
+            aria-label="Filter scrapbook memories by year"
+            className="mt-3 flex flex-wrap items-center justify-center gap-2"
+          >
+            {(
+              [
+                { id: "ALL", label: "ALL YEARS" },
+                { id: "2026", label: "2026" },
+                { id: "older", label: "OLDER" },
+              ] as const
+            ).map((yr) => {
+              const isYearActive = activeYear === yr.id;
+              return (
+                <button
+                  key={yr.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isYearActive}
+                  onClick={() => setActiveYear(yr.id)}
+                  className={`rounded-full border-2 border-chrome px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider transition-colors ${
+                    isYearActive
+                      ? "bg-cyan text-void"
+                      : "bg-smolder text-chrome hover:bg-void"
+                  }`}
+                >
+                  {yr.label}
+                </button>
+              );
+            })}
+          </div>
         </Reveal>
 
         {/* Polaroid Cards Grid */}
+        {visibleEntries.length === 0 ? (
+          <div className="mx-auto mt-12 max-w-md rounded-2xl fest-border bg-void p-8 text-center fest-shadow-sm">
+            <p className="font-display text-base font-black text-chrome">
+              No memories in this filter yet.
+            </p>
+            <p className="mt-1 text-xs text-ink-muted">
+              Switch year or category, or upload photos from the Admin CMS.
+            </p>
+          </div>
+        ) : (
         <motion.div
           layout={!prefersReducedMotion}
           className={`mt-12 grid gap-7 ${
@@ -230,6 +278,7 @@ export function ScrapbookSection({
             })}
           </AnimatePresence>
         </motion.div>
+        )}
       </div>
 
       {/* Memory Detail Lightbox */}

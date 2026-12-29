@@ -286,6 +286,38 @@ export function ContactFooter({
               <p className="mt-4 max-w-sm text-xs font-medium leading-relaxed text-white/75">
                 {footer.tagline}
               </p>
+
+              {footer.socials && footer.socials.length > 0 && (
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  {footer.socials.map((soc) => (
+                    <a
+                      key={soc.id}
+                      href={soc.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={soc.label}
+                      title={soc.label}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl fest-border bg-void text-chrome fest-shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-lime hover:text-void"
+                    >
+                      {soc.platform === "whatsapp" && (
+                        <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+                          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.37-.15-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.12.07.7-.17 1.38z" />
+                        </svg>
+                      )}
+                      {soc.platform === "instagram" && (
+                        <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+                          <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zm8.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
+                        </svg>
+                      )}
+                      {soc.platform === "facebook" && (
+                        <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+                          <path d="M13.5 22v-8.2h2.75l.41-3.2H13.5V8.56c0-.93.26-1.56 1.59-1.56h1.7V4.14c-.29-.04-1.3-.14-2.48-.14-2.45 0-4.13 1.5-4.13 4.24v2.36H7.4v3.2h2.78V22h3.32z" />
+                        </svg>
+                      )}
+                    </a>
+                  ))}
+                </div>
+              )}
             </motion.div>
 
             <motion.div

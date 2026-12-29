@@ -10,6 +10,7 @@ import {
   adminInviteSchema,
   eventSchema,
   sanitizeStorageFileName,
+  scrapbookUploadSchema,
   sectionContentSchema,
 } from "@/lib/validation/cms";
 import type { AdminRole, EventStatus } from "@/types/database";
@@ -26,11 +27,71 @@ export async function signOutAction() {
   redirect("/admin/login");
 }
 
+async function uploadImageToFestivalStorage(
+  supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>,
+  file: File
+): Promise<{ publicUrl: string; storagePath: string } | { error: string }> {
+  if (
+    !ALLOWED_IMAGE_MIME_TYPES.includes(
+      file.type as (typeof ALLOWED_IMAGE_MIME_TYPES)[number]
+    )
+  ) {
+    return { error: "Only JPEG, PNG, WebP, and GIF images are allowed." };
+  }
+
+  if (file.size > MAX_MEDIA_FILE_BYTES) {
+    return { error: "File size exceeds the 5 MB limit." };
+  }
+
+  const cleanName = sanitizeStorageFileName(file.name);
+  const storagePath = `uploads/${Date.now()}-${crypto.randomUUID().slice(0, 8)}-${cleanName}`;
+
+  const { error: uploadError } = await supabase.storage
+    .from("festival-media")
+    .upload(storagePath, file, {
+      contentType: file.type,
+      upsert: false,
+    });
+
+  if (uploadError) {
+    return { error: uploadError.message };
+  }
+
+  const {
+    data: { publicUrl },
+  } = supabase.storage.from("festival-media").getPublicUrl(storagePath);
+
+  const { error: dbError } = await supabase.from("media_assets").insert({
+    file_name: cleanName,
+    storage_path: storagePath,
+    public_url: publicUrl,
+    mime_type: file.type,
+    size_bytes: file.size,
+  });
+
+  if (dbError) {
+    await supabase.storage.from("festival-media").remove([storagePath]);
+    return { error: dbError.message };
+  }
+
+  return { publicUrl, storagePath };
+}
+
 export async function createEventAction(
   formData: FormData
 ): Promise<ActionResult<{ id: string }>> {
   try {
     const { supabase } = await assertAdmin();
+
+    let resolvedPosterUrl = (formData.get("poster_url") as string | null) ?? "";
+    const posterFile = formData.get("poster_file");
+    if (posterFile instanceof File && posterFile.size > 0) {
+      const uploadResult = await uploadImageToFestivalStorage(supabase, posterFile);
+      if ("error" in uploadResult) {
+        return { ok: false, error: uploadResult.error };
+      }
+      resolvedPosterUrl = uploadResult.publicUrl;
+    }
 
     const parsed = eventSchema.safeParse({
       title: formData.get("title"),
@@ -39,7 +100,7 @@ export async function createEventAction(
       category: formData.get("category"),
       event_date: formData.get("event_date") ?? "",
       venue: formData.get("venue") ?? "",
-      poster_url: formData.get("poster_url") ?? "",
+      poster_url: resolvedPosterUrl,
       registration_url: formData.get("registration_url") ?? "",
       status: formData.get("status") ?? "draft",
     });
@@ -63,6 +124,7 @@ export async function createEventAction(
 
     revalidatePath("/admin");
     revalidatePath("/admin/events");
+    revalidatePath("/admin/media");
     revalidateTag("festival-public", "max");
     revalidatePath("/");
     return { ok: true, data: { id: data.id } };
@@ -244,63 +306,113 @@ export async function uploadMediaAssetAction(
       return { ok: false, error: "Please select an image file to upload." };
     }
 
-    if (
-      !ALLOWED_IMAGE_MIME_TYPES.includes(
-        file.type as (typeof ALLOWED_IMAGE_MIME_TYPES)[number]
-      )
-    ) {
-      return {
-        ok: false,
-        error: "Only JPEG, PNG, WebP, and GIF images are allowed.",
-      };
-    }
-
-    if (file.size > MAX_MEDIA_FILE_BYTES) {
-      return {
-        ok: false,
-        error: "File size exceeds the 5 MB limit.",
-      };
-    }
-
-    const cleanName = sanitizeStorageFileName(file.name);
-    const storagePath = `uploads/${Date.now()}-${crypto.randomUUID().slice(0, 8)}-${cleanName}`;
-
-    const { error: uploadError } = await supabase.storage
-      .from("festival-media")
-      .upload(storagePath, file, {
-        contentType: file.type,
-        upsert: false,
-      });
-
-    if (uploadError) {
-      return { ok: false, error: uploadError.message };
-    }
-
-    const {
-      data: { publicUrl },
-    } = supabase.storage.from("festival-media").getPublicUrl(storagePath);
-
-    const { error: dbError } = await supabase.from("media_assets").insert({
-      file_name: cleanName,
-      storage_path: storagePath,
-      public_url: publicUrl,
-      mime_type: file.type,
-      size_bytes: file.size,
-    });
-
-    if (dbError) {
-      // Roll back uploaded storage object if DB insert fails
-      await supabase.storage.from("festival-media").remove([storagePath]);
-      return { ok: false, error: dbError.message };
+    const uploadResult = await uploadImageToFestivalStorage(supabase, file);
+    if ("error" in uploadResult) {
+      return { ok: false, error: uploadResult.error };
     }
 
     revalidatePath("/admin");
     revalidatePath("/admin/media");
-    return { ok: true, data: { publicUrl } };
+    return { ok: true, data: { publicUrl: uploadResult.publicUrl } };
   } catch (err) {
     return {
       ok: false,
       error: err instanceof Error ? err.message : "Failed to upload media.",
+    };
+  }
+}
+
+export async function uploadToScrapbookAction(
+  formData: FormData
+): Promise<ActionResult<{ id: string }>> {
+  try {
+    const { supabase } = await assertAdmin();
+
+    const file = formData.get("file");
+    if (!(file instanceof File) || file.size === 0) {
+      return { ok: false, error: "Please select an image file to upload." };
+    }
+
+    const parsed = scrapbookUploadSchema.safeParse({
+      title: formData.get("title"),
+      caption: formData.get("caption") ?? "",
+      category: formData.get("category") ?? "CULTURAL",
+      year_group: formData.get("year_group") ?? "2026",
+    });
+
+    if (!parsed.success) {
+      return {
+        ok: false,
+        error: parsed.error.issues[0]?.message ?? "Invalid scrapbook details.",
+      };
+    }
+
+    const uploadResult = await uploadImageToFestivalStorage(supabase, file);
+    if ("error" in uploadResult) {
+      return { ok: false, error: uploadResult.error };
+    }
+
+    const { data, error } = await supabase
+      .from("scrapbook_entries")
+      .insert({
+        title: parsed.data.title,
+        caption: parsed.data.caption,
+        category: parsed.data.category,
+        year_group: parsed.data.year_group,
+        image_url: uploadResult.publicUrl,
+        storage_path: uploadResult.storagePath,
+        status: "published",
+      })
+      .select("id")
+      .single<{ id: string }>();
+
+    if (error) {
+      return { ok: false, error: error.message };
+    }
+
+    revalidatePath("/admin");
+    revalidatePath("/admin/media");
+    revalidateTag("festival-public", "max");
+    revalidatePath("/");
+    return { ok: true, data: { id: data.id } };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : "Failed to publish scrapbook entry.",
+    };
+  }
+}
+
+export async function deleteScrapbookEntryAction(
+  id: string,
+  storagePath: string | null
+): Promise<ActionResult> {
+  try {
+    const { supabase } = await assertAdmin();
+
+    const { error } = await supabase
+      .from("scrapbook_entries")
+      .delete()
+      .eq("id", id);
+
+    if (error) {
+      return { ok: false, error: error.message };
+    }
+
+    if (storagePath) {
+      await supabase.storage.from("festival-media").remove([storagePath]);
+      await supabase.from("media_assets").delete().eq("storage_path", storagePath);
+    }
+
+    revalidatePath("/admin");
+    revalidatePath("/admin/media");
+    revalidateTag("festival-public", "max");
+    revalidatePath("/");
+    return { ok: true };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : "Failed to delete scrapbook entry.",
     };
   }
 }
