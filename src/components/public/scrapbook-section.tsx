@@ -38,15 +38,12 @@ export function ScrapbookSection({
   editions,
   entries,
 }: ScrapbookSectionProps) {
-  const [activeEdition, setActiveEdition] = useState<string>(editions[0] ?? "ALL MEMORIES");
+  const [activeEdition, setActiveEdition] = useState<string>(editions[0] ?? "ACADEMIA");
   const [selectedMemory, setSelectedMemory] = useState<ScrapbookEntry | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  const visibleEntries =
-    activeEdition === editions[0] || activeEdition.startsWith("ALL")
-      ? entries
-      : entries.filter((entry) => entry.edition === activeEdition);
+  const visibleEntries = entries.filter((entry) => entry.edition === activeEdition);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -98,14 +95,14 @@ export function ScrapbookSection({
                   aria-selected={isActive}
                   onClick={() => setActiveEdition(ed)}
                   className={`relative rounded-full fest-border px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider transition-transform hover:-translate-y-0.5 active:translate-y-0 ${
-                    isActive ? "text-white fest-shadow-sm" : "bg-white text-ink"
+                    isActive ? "text-void fest-shadow-sm" : "bg-void text-chrome"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="scrapbook-filter-pill"
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-ink"
+                      className="absolute inset-0 rounded-full bg-lime"
                     />
                   )}
                   <span className="relative z-10">{ed}</span>
@@ -118,7 +115,11 @@ export function ScrapbookSection({
         {/* Polaroid Cards Grid */}
         <motion.div
           layout={!prefersReducedMotion}
-          className="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3"
+          className={`mt-12 grid gap-7 ${
+            visibleEntries.length === 1
+              ? "mx-auto max-w-md grid-cols-1"
+              : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+          }`}
         >
           <AnimatePresence mode="popLayout">
             {visibleEntries.map((entry, idx) => {
@@ -164,7 +165,7 @@ export function ScrapbookSection({
                   whileHover={prefersReducedMotion ? undefined : { y: -6, rotate: 0 }}
                   whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                   onClick={() => setSelectedMemory(entry)}
-                  className={`group relative flex h-full w-full flex-col rounded-[20px] fest-border bg-white p-4 text-left fest-shadow transition-shadow duration-200 hover:shadow-[7px_7px_0px_var(--ink)] ${
+                  className={`group relative flex h-full w-full flex-col rounded-[20px] fest-border bg-void p-4 text-left fest-shadow transition-shadow duration-200 hover:shadow-[7px_7px_0px_var(--wing-cryo)] ${
                     idx % 2 === 0 ? "-rotate-1" : "rotate-1"
                   }`}
                 >
@@ -202,12 +203,12 @@ export function ScrapbookSection({
                       </div>
                     )}
 
-                    <span className="pointer-events-none absolute left-2.5 top-2.5 rounded-md fest-border bg-ink px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-lime">
+                    <span className="pointer-events-none absolute left-2.5 top-2.5 rounded-md fest-border bg-void px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-lime">
                       {entry.tag}
                     </span>
 
                     {entry.badgeText && (
-                      <span className="pointer-events-none absolute bottom-2.5 right-2.5 rounded-md fest-border bg-lime px-2 py-0.5 text-[10px] font-black uppercase text-ink">
+                      <span className="pointer-events-none absolute bottom-2.5 right-2.5 rounded-md fest-border bg-lime px-2 py-0.5 text-[10px] font-black uppercase text-void">
                         {entry.badgeText}
                       </span>
                     )}
@@ -251,19 +252,19 @@ export function ScrapbookSection({
               exit={prefersReducedMotion ? { opacity: 0 } : { scale: 0.95, opacity: 0, y: 10 }}
               transition={{ type: "spring", stiffness: 380, damping: 28 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md rounded-[22px] fest-border bg-white p-6 fest-shadow-lg"
+              className="relative w-full max-w-md rounded-[22px] fest-border bg-smolder p-6 text-chrome fest-shadow-lg"
             >
               <button
                 ref={closeBtnRef}
                 type="button"
                 onClick={() => setSelectedMemory(null)}
                 aria-label="Close memory preview"
-                className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-xl fest-border bg-paper text-ink transition-colors hover:bg-pink hover:text-white active:scale-95"
+                className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-xl fest-border bg-void text-chrome transition-colors hover:bg-pink hover:text-chrome active:scale-95"
               >
                 <X className="h-4 w-4" />
               </button>
 
-              <span className="inline-block rounded-full fest-border bg-lime px-3 py-0.5 text-[11px] font-black uppercase text-ink">
+              <span className="inline-block rounded-full fest-border bg-lime px-3 py-0.5 text-[11px] font-black uppercase text-void">
                 {selectedMemory.tag}
               </span>
 

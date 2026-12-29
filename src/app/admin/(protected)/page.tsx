@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { CalendarPlus, FileEdit, ImagePlus } from "lucide-react";
 import { requireAdmin } from "@/lib/auth/admin";
 import type { EventRow } from "@/types/database";
@@ -34,10 +34,10 @@ export default async function AdminDashboardPage() {
   ]);
 
   const stats = [
-    { label: "Total Events", value: totalEvents ?? 0, bg: "bg-white" },
+    { label: "Total Events", value: totalEvents ?? 0, bg: "bg-smolder" },
     { label: "Published", value: publishedEvents ?? 0, bg: "bg-lime" },
     { label: "Drafts", value: draftEvents ?? 0, bg: "bg-cyan" },
-    { label: "Media Assets", value: mediaCount ?? 0, bg: "bg-white" },
+    { label: "Media Assets", value: mediaCount ?? 0, bg: "bg-smolder" },
     { label: "CMS Sections", value: sectionsCount ?? 0, bg: "bg-orange/80" },
   ];
 
@@ -63,14 +63,14 @@ export default async function AdminDashboardPage() {
           </Link>
           <Link
             href="/admin/media"
-            className="inline-flex items-center gap-2 rounded-xl fest-border bg-lime px-4 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider text-ink fest-shadow-sm"
+            className="inline-flex items-center gap-2 rounded-xl fest-border bg-lime px-4 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider text-void fest-shadow-sm"
           >
             <ImagePlus className="h-4 w-4" aria-hidden="true" />
             <span>Upload Media</span>
           </Link>
           <Link
             href="/admin/pages"
-            className="inline-flex items-center gap-2 rounded-xl fest-border bg-cyan px-4 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider text-ink fest-shadow-sm"
+            className="inline-flex items-center gap-2 rounded-xl fest-border bg-cyan px-4 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider text-void fest-shadow-sm"
           >
             <FileEdit className="h-4 w-4" aria-hidden="true" />
             <span>Edit Homepage</span>
@@ -106,7 +106,7 @@ export default async function AdminDashboardPage() {
       </div>
 
       {/* Recent Events */}
-      <div className="rounded-2xl fest-border bg-white p-6 fest-shadow">
+      <div className="rounded-2xl fest-border bg-smolder p-6 fest-shadow">
         <div className="flex items-center justify-between gap-4">
           <h2 className="font-display text-lg font-black uppercase text-ink">
             Recent Events
@@ -115,7 +115,7 @@ export default async function AdminDashboardPage() {
             href="/admin/events"
             className="text-xs font-extrabold uppercase text-pink hover:underline"
           >
-            View All Events →
+            View All Events â†’
           </Link>
         </div>
 
@@ -138,12 +138,12 @@ export default async function AdminDashboardPage() {
                     {ev.title}
                   </Link>
                   <p className="text-xs text-ink-muted">
-                    /{ev.slug} • {ev.category}
+                    /{ev.slug} â€¢ {ev.category}
                   </p>
                 </div>
                 <span
                   className={`rounded-full border-2 border-ink px-2.5 py-0.5 text-[10px] font-black uppercase ${
-                    ev.status === "published" ? "bg-lime text-ink" : "bg-paper text-ink-muted"
+                    ev.status === "published" ? "bg-lime text-void" : "bg-paper text-ink-muted"
                   }`}
                 >
                   {ev.status}

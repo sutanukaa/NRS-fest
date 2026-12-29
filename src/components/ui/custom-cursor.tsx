@@ -291,8 +291,8 @@ export function CustomCursor() {
               >
                 <path
                   d="M16 2L19.6 11.2L29.5 10.2L22.2 17L27.2 26.2L17.6 22.4L13.5 30.5L11.8 20.8L2.5 19.6L10.6 13.8L7.2 4.8L16 10.4L16 2Z"
-                  fill="#D2FF00"
-                  stroke="#11111A"
+                  fill="#ffe600"
+                  stroke="#09060e"
                   strokeWidth="2.4"
                   strokeLinejoin="round"
                 />

@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CheckCircle2, Loader2, MapPin, Phone, Send } from "lucide-react";
 import type { ContactPerson, FestivalSiteData } from "@/types/festival";
 import { Reveal } from "@/components/ui/reveal";
-import { FestLogoMark, StickerBadge } from "@/components/ui/fest-primitives";
+import { StickerBadge } from "@/components/ui/fest-primitives";
 import { Magnetic } from "@/components/ui/magnetic";
 
 interface ContactFooterProps {
@@ -15,15 +15,15 @@ interface ContactFooterProps {
 }
 
 const CONTACT_CARD_BG: Record<ContactPerson["accent"], string> = {
-  pink: "bg-white",
-  cyan: "bg-cyan",
-  lime: "bg-lime",
+  pink: "bg-smolder text-chrome",
+  cyan: "bg-cyan text-void",
+  lime: "bg-lime text-void",
 };
 
 const AVATAR_BG: Record<ContactPerson["accent"], string> = {
-  pink: "bg-pink text-white",
-  cyan: "bg-ink text-cyan",
-  lime: "bg-orange text-ink",
+  pink: "bg-pink text-chrome",
+  cyan: "bg-void text-cyan",
+  lime: "bg-orange text-void",
 };
 
 export function ContactFooter({
@@ -85,14 +85,14 @@ export function ContactFooter({
                       {person.initials}
                     </div>
                     <div className="min-w-0">
-                      <p className="font-script text-base font-bold leading-none text-violet">
+                      <p className="font-script text-base font-bold leading-none opacity-85">
                         {person.role}
                       </p>
-                      <p className="mt-0.5 truncate font-display text-sm font-black text-ink">
+                      <p className="mt-0.5 truncate font-display text-sm font-black">
                         {person.name}
                       </p>
-                      <p className="text-xs font-medium text-ink-muted">{person.org}</p>
-                      <p className="mt-1 inline-flex items-center gap-1 text-xs font-extrabold text-ink">
+                      <p className="text-xs font-medium opacity-75">{person.org}</p>
+                      <p className="mt-1 inline-flex items-center gap-1 text-xs font-extrabold">
                         <Phone className="h-3 w-3" aria-hidden="true" />
                         <span>{person.phone}</span>
                       </p>
@@ -100,24 +100,24 @@ export function ContactFooter({
                   </motion.div>
                 ))}
 
-                <div className="flex items-start gap-3 rounded-2xl fest-border bg-white p-4 fest-shadow-sm">
+                <div className="flex items-start gap-3 rounded-2xl fest-border bg-smolder p-4 fest-shadow-sm">
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-pink" aria-hidden="true" />
-                  <p className="text-xs font-bold leading-relaxed text-ink">
+                  <p className="text-xs font-bold leading-relaxed text-chrome">
                     {contactSection.venueAddress}
                   </p>
                 </div>
 
                 {/* Small Venue Map: NRSMCH Academic Building */}
-                <div className="overflow-hidden rounded-2xl fest-border bg-white fest-shadow-sm">
-                  <div className="flex items-center justify-between border-b-2 border-ink bg-lime px-3.5 py-2">
-                    <span className="font-display text-[11px] font-black uppercase text-ink">
+                <div className="overflow-hidden rounded-2xl fest-border bg-smolder fest-shadow-sm">
+                  <div className="flex items-center justify-between border-b-2 border-chrome bg-lime px-3.5 py-2">
+                    <span className="font-display text-[11px] font-black uppercase text-void">
                       Main Venue: NRSMCH Academic Building
                     </span>
                     <a
                       href="https://www.google.com/maps/search/?api=1&query=Academic+Building+NRS+Medical+College+138+AJC+Bose+Road+Kolkata"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[11px] font-extrabold underline text-ink hover:text-pink"
+                      className="text-[11px] font-extrabold underline text-void hover:text-pink"
                     >
                       Open Map
                     </a>
@@ -137,15 +137,15 @@ export function ContactFooter({
           {/* Right: Zine Wall Form */}
           <div className="lg:col-span-7">
             <Reveal delay={0.1} className="relative">
-              <div className="absolute -top-4 right-5 z-10 rotate-2 rounded-xl fest-border bg-lime px-3.5 py-1 font-script text-lg font-bold text-ink fest-shadow-sm">
+              <div className="absolute -top-4 right-5 z-10 rotate-2 rounded-xl fest-border bg-lime px-3.5 py-1 font-script text-lg font-bold text-void fest-shadow-sm">
                 {contactSection.formBadge}
               </div>
 
               <form
                 onSubmit={handleSubmit}
-                className="rounded-[24px] fest-border bg-white p-6 fest-shadow-lg sm:p-8"
+                className="rounded-[24px] fest-border bg-smolder p-6 text-chrome fest-shadow-lg sm:p-8"
               >
-                <h3 className="font-display text-2xl font-black uppercase text-ink">
+                <h3 className="font-display text-2xl font-black uppercase text-chrome">
                   {contactSection.formTitle}
                 </h3>
                 <p className="mt-1.5 text-xs font-medium text-ink-muted sm:text-sm">
@@ -154,7 +154,7 @@ export function ContactFooter({
 
                 <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="zw-name" className="block text-[11px] font-extrabold uppercase tracking-wider text-ink">
+                    <label htmlFor="zw-name" className="block text-[11px] font-extrabold uppercase tracking-wider text-chrome">
                       Your Name *
                     </label>
                     <input
@@ -162,11 +162,11 @@ export function ContactFooter({
                       type="text"
                       required
                       placeholder="Your name"
-                      className="mt-1 w-full rounded-xl fest-border bg-paper px-3.5 py-2.5 text-sm font-medium text-ink transition-colors focus:bg-white"
+                      className="mt-1 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm font-medium text-chrome placeholder:text-ink-muted focus:bg-void"
                     />
                   </div>
                   <div>
-                    <label htmlFor="zw-email" className="block text-[11px] font-extrabold uppercase tracking-wider text-ink">
+                    <label htmlFor="zw-email" className="block text-[11px] font-extrabold uppercase tracking-wider text-chrome">
                       Email / Contact *
                     </label>
                     <input
@@ -174,19 +174,19 @@ export function ContactFooter({
                       type="email"
                       required
                       placeholder="you@example.com"
-                      className="mt-1 w-full rounded-xl fest-border bg-paper px-3.5 py-2.5 text-sm font-medium text-ink transition-colors focus:bg-white"
+                      className="mt-1 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm font-medium text-chrome placeholder:text-ink-muted focus:bg-void"
                     />
                   </div>
                 </div>
 
                 <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="zw-topic" className="block text-[11px] font-extrabold uppercase tracking-wider text-ink">
+                    <label htmlFor="zw-topic" className="block text-[11px] font-extrabold uppercase tracking-wider text-chrome">
                       Wing / Topic
                     </label>
                     <select
                       id="zw-topic"
-                      className="mt-1 w-full rounded-xl fest-border bg-paper px-3.5 py-2.5 text-sm font-bold text-ink transition-colors focus:bg-white"
+                      className="mt-1 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm font-bold text-chrome focus:bg-void"
                     >
                       {contactSection.formTopics.map((topic) => (
                         <option key={topic}>{topic}</option>
@@ -194,28 +194,28 @@ export function ContactFooter({
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="zw-college" className="block text-[11px] font-extrabold uppercase tracking-wider text-ink">
+                    <label htmlFor="zw-college" className="block text-[11px] font-extrabold uppercase tracking-wider text-chrome">
                       College & Batch
                     </label>
                     <input
                       id="zw-college"
                       type="text"
-                      placeholder="e.g. Campus Demo • 2026"
-                      className="mt-1 w-full rounded-xl fest-border bg-paper px-3.5 py-2.5 text-sm font-medium text-ink transition-colors focus:bg-white"
+                      placeholder="e.g. NRSMCH • 2026"
+                      className="mt-1 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm font-medium text-chrome placeholder:text-ink-muted focus:bg-void"
                     />
                   </div>
                 </div>
 
                 <div className="mt-4">
-                  <label htmlFor="zw-message" className="block text-[11px] font-extrabold uppercase tracking-wider text-ink">
+                  <label htmlFor="zw-message" className="block text-[11px] font-extrabold uppercase tracking-wider text-chrome">
                     Your Question or Message *
                   </label>
                   <textarea
                     id="zw-message"
                     required
                     rows={4}
-                    placeholder="Ask us anything about the demo festival..."
-                    className="mt-1 w-full rounded-xl fest-border bg-paper px-3.5 py-2.5 text-sm font-medium text-ink transition-colors focus:bg-white"
+                    placeholder="Ask us anything about the fest..."
+                    className="mt-1 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm font-medium text-chrome placeholder:text-ink-muted focus:bg-void"
                   />
                 </div>
 
@@ -225,7 +225,7 @@ export function ContactFooter({
                     disabled={isSending}
                     whileHover={isSending ? undefined : { y: -2 }}
                     whileTap={isSending ? undefined : { scale: 0.97 }}
-                    className="mt-5 inline-flex items-center gap-2 rounded-xl fest-border bg-cyan px-6 py-3 font-display text-xs font-extrabold uppercase tracking-wider text-ink fest-shadow-sm disabled:cursor-wait disabled:opacity-80"
+                    className="mt-5 inline-flex items-center gap-2 rounded-xl fest-border bg-cyan px-6 py-3 font-display text-xs font-extrabold uppercase tracking-wider text-void fest-shadow-sm disabled:cursor-wait disabled:opacity-80"
                   >
                     {isSending ? (
                       <>
@@ -248,11 +248,11 @@ export function ContactFooter({
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0 }}
-                      className="mt-4 flex items-center gap-2 rounded-xl fest-border bg-lime/50 px-4 py-2.5 text-xs font-bold text-ink"
+                      className="mt-4 flex items-center gap-2 rounded-xl fest-border bg-lime px-4 py-2.5 text-xs font-bold text-void"
                     >
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-ink" aria-hidden="true" />
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-void" aria-hidden="true" />
                       <span>
-                        Demo message recorded locally! Backend submission will be wired in Phase 4.
+                        Message recorded locally!
                       </span>
                     </motion.p>
                   )}
@@ -264,7 +264,7 @@ export function ContactFooter({
       </section>
 
       {/* Final Curtain Footer */}
-      <footer className="overflow-hidden border-t-[3px] border-ink bg-ink py-12 text-white">
+      <footer className="overflow-hidden border-t-[2.5px] border-chrome bg-smolder py-12 text-chrome">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
             <motion.div
@@ -274,26 +274,14 @@ export function ContactFooter({
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="md:col-span-5"
             >
-              <div className="flex items-center gap-3">
-                <motion.div
-                  initial={prefersReducedMotion ? false : { rotate: -12, scale: 0.85 }}
-                  whileInView={{ rotate: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ type: "spring", stiffness: 320, damping: 20 }}
-                >
-                  <FestLogoMark size={40} />
-                </motion.div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-display text-lg font-black text-white">
-                      {brand.name}
-                    </span>
-                    <span className="rounded-full bg-pink px-2 py-0.5 text-[10px] font-extrabold uppercase text-white">
-                      {brand.editionBadge}
-                    </span>
-                  </div>
-                  <p className="text-xs font-bold text-lime">{brand.demoNotice}</p>
-                </div>
+              <div className="flex flex-col items-start gap-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/ecstacy-logo.jpg"
+                  alt={`${brand.name} ${brand.editionBadge}`}
+                  className="h-20 w-auto object-contain mix-blend-lighten sm:h-24"
+                />
+                <p className="text-xs font-bold text-lime">{brand.demoNotice}</p>
               </div>
               <p className="mt-4 max-w-sm text-xs font-medium leading-relaxed text-white/75">
                 {footer.tagline}

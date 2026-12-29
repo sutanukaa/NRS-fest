@@ -129,7 +129,7 @@ function KineticRow({
 export function MarqueeStrip({ items }: MarqueeStripProps) {
   return (
     <div
-      className="relative space-y-2.5 overflow-hidden border-y-[3px] border-ink bg-ink py-3.5"
+      className="relative space-y-2.5 overflow-hidden border-y-[2.5px] border-chrome bg-smolder py-3.5"
       aria-label="Festival highlights ticker"
     >
       <KineticRow items={items} baseVelocity={-2.8} />

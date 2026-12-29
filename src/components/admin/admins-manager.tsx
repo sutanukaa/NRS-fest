@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -91,7 +91,7 @@ export function AdminsManager({
       {/* Invite New Admin / Editor Form */}
       <form
         onSubmit={handleInvite}
-        className="flex flex-wrap items-end gap-4 rounded-2xl fest-border bg-white p-5 fest-shadow"
+        className="flex flex-wrap items-end gap-4 rounded-2xl fest-border bg-smolder p-5 fest-shadow"
       >
         <div className="min-w-[240px] flex-1">
           <label htmlFor="inv-email" className="block text-xs font-extrabold uppercase text-ink">
@@ -128,7 +128,7 @@ export function AdminsManager({
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex items-center gap-2 rounded-xl fest-border bg-lime px-5 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider text-ink fest-shadow-sm disabled:opacity-70"
+          className="inline-flex items-center gap-2 rounded-xl fest-border bg-lime px-5 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider text-void fest-shadow-sm disabled:opacity-70"
         >
           {isPending ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -151,14 +151,14 @@ export function AdminsManager({
       {successMsg && (
         <p
           role="status"
-          className="rounded-xl fest-border bg-lime/60 px-4 py-2.5 text-xs font-bold text-ink"
+          className="rounded-xl fest-border bg-lime/60 px-4 py-2.5 text-xs font-bold text-void"
         >
           {successMsg}
         </p>
       )}
 
       {/* Active Administrators */}
-      <div className="rounded-2xl fest-border bg-white p-6 fest-shadow">
+      <div className="rounded-2xl fest-border bg-smolder p-6 fest-shadow">
         <h2 className="flex items-center gap-2 font-display text-lg font-black uppercase text-ink">
           <Shield className="h-5 w-5 text-pink" aria-hidden="true" />
           <span>Active Administrators ({admins.length})</span>
@@ -176,7 +176,7 @@ export function AdminsManager({
                   <p className="font-display text-sm font-bold text-ink">
                     {admin.email}{" "}
                     {isSelf && (
-                      <span className="ml-1.5 rounded-full bg-cyan px-2 py-0.5 text-[10px] font-black uppercase text-ink">
+                      <span className="ml-1.5 rounded-full bg-cyan px-2 py-0.5 text-[10px] font-black uppercase text-void">
                         You
                       </span>
                     )}
@@ -205,7 +205,7 @@ export function AdminsManager({
                       type="button"
                       disabled={isPending}
                       onClick={() => handleRemoveAdmin(admin)}
-                      className="inline-flex items-center gap-1 rounded-lg border-2 border-ink bg-white px-2.5 py-1 text-xs font-bold text-pink hover:bg-pink hover:text-white disabled:opacity-60"
+                      className="inline-flex items-center gap-1 rounded-lg border-2 border-ink bg-smolder px-2.5 py-1 text-xs font-bold text-pink hover:bg-pink hover:text-white disabled:opacity-60"
                     >
                       <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Remove</span>
@@ -219,7 +219,7 @@ export function AdminsManager({
       </div>
 
       {/* Pending / Claimed Invitations */}
-      <div className="rounded-2xl fest-border bg-white p-6 fest-shadow">
+      <div className="rounded-2xl fest-border bg-smolder p-6 fest-shadow">
         <h2 className="font-display text-lg font-black uppercase text-ink">
           Allowlist Invitations ({invitations.length})
         </h2>
@@ -236,7 +236,7 @@ export function AdminsManager({
               <div>
                 <p className="font-display text-sm font-bold text-ink">{inv.email}</p>
                 <p className="text-xs text-ink-muted">
-                  Role: <strong>{inv.role}</strong> •{" "}
+                  Role: <strong>{inv.role}</strong> â€¢{" "}
                   {inv.claimed_at ? "Linked to auth.users" : "Pending first Google sign-in"}
                 </p>
               </div>

@@ -56,7 +56,7 @@ export function CountdownTimer({
   ];
 
   return (
-    <div className="mt-6 inline-block rounded-2xl fest-border bg-white p-3.5 fest-shadow-sm">
+    <div className="mt-6 inline-block rounded-2xl fest-border bg-smolder p-3.5 fest-shadow-sm">
       <p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-pink">
         <Clock className="h-3.5 w-3.5" aria-hidden="true" />
         <span>{timeLeft?.ended ? "FESTIVAL LIVE — JAN 7–11!" : label}</span>
@@ -66,12 +66,12 @@ export function CountdownTimer({
         {units.map((u) => (
           <div
             key={u.key}
-            className="flex min-w-[54px] flex-col items-center rounded-xl fest-border bg-ink px-2.5 py-1.5 text-center"
+            className="flex min-w-[54px] flex-col items-center rounded-xl fest-border bg-void px-2.5 py-1.5 text-center"
           >
             <span className="font-display text-lg font-black leading-none text-lime sm:text-xl">
               {u.val}
             </span>
-            <span className="mt-1 text-[9px] font-extrabold tracking-wider text-white/80">
+            <span className="mt-1 text-[9px] font-extrabold tracking-wider text-chrome/80">
               {u.key}
             </span>
           </div>

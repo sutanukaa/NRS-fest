@@ -16,10 +16,10 @@ interface BoxOfficeSectionProps {
 }
 
 const TIER_BADGE_CLASSES: Record<PassTier["badgeColor"], string> = {
-  pink: "bg-pink text-white",
-  cyan: "bg-cyan text-ink",
-  orange: "bg-orange text-ink",
-  violet: "bg-violet text-white",
+  pink: "bg-pink text-chrome",
+  cyan: "bg-cyan text-void",
+  orange: "bg-orange text-void",
+  violet: "bg-violet text-chrome",
 };
 
 export function BoxOfficeSection({
@@ -57,74 +57,76 @@ export function BoxOfficeSection({
             {subtitle}
           </p>
 
-          <div className="mt-4 inline-flex items-center gap-2 rounded-full border-2 border-lime/60 bg-ink-soft px-4 py-1.5 text-xs font-bold text-lime">
+          <div className="mt-4 inline-flex items-center gap-2 rounded-full border-2 border-lime/60 bg-smolder px-4 py-1.5 text-xs font-bold text-lime">
             <Info className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{salesNotice}</span>
           </div>
         </Reveal>
 
-        {/* 4 Pass Cards Grid (Total Pass + 3 Mediquerium Passes) */}
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {tiers.map((tier, idx) => (
-            <motion.article
-              key={tier.id}
-              data-cursor="pointer"
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 28, scale: 0.95 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                type: "spring",
-                stiffness: 290,
-                damping: 24,
-                delay: idx * 0.07,
-              }}
-              whileHover={prefersReducedMotion ? undefined : { y: -5 }}
-              className={`flex flex-col justify-between rounded-[22px] fest-border p-5 text-left fest-shadow ${
-                tier.cardBg === "lime" ? "bg-lime text-ink" : "bg-white text-ink"
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={`rounded-full fest-border px-2.5 py-0.5 text-[10px] font-black uppercase ${TIER_BADGE_CLASSES[tier.badgeColor]}`}
-                  >
-                    {tier.badge}
-                  </span>
-                  <span className="font-display text-lg font-black text-ink">
-                    {tier.priceLabel}
-                  </span>
+        {/* Pass Cards Grid (shown only when pass tiers are configured) */}
+        {tiers.length > 0 && (
+          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {tiers.map((tier, idx) => (
+              <motion.article
+                key={tier.id}
+                data-cursor="pointer"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 28, scale: 0.95 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  type: "spring",
+                  stiffness: 290,
+                  damping: 24,
+                  delay: idx * 0.07,
+                }}
+                whileHover={prefersReducedMotion ? undefined : { y: -5 }}
+                className={`flex flex-col justify-between rounded-[22px] fest-border p-5 text-left fest-shadow ${
+                  tier.cardBg === "lime" ? "bg-lime text-void" : "bg-smolder text-chrome"
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`rounded-full fest-border px-2.5 py-0.5 text-[10px] font-black uppercase ${TIER_BADGE_CLASSES[tier.badgeColor]}`}
+                    >
+                      {tier.badge}
+                    </span>
+                    <span className="font-display text-lg font-black">
+                      {tier.priceLabel}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-4 font-display text-base font-black leading-snug">
+                    {tier.title}
+                  </h3>
+                  <p className="mt-2 text-xs font-medium leading-relaxed opacity-85">
+                    {tier.description}
+                  </p>
                 </div>
 
-                <h3 className="mt-4 font-display text-base font-black leading-snug text-ink">
-                  {tier.title}
-                </h3>
-                <p className="mt-2 text-xs font-medium leading-relaxed text-ink/80">
-                  {tier.description}
-                </p>
-              </div>
-
-              <div className="mt-4 flex items-center gap-1.5 border-t-2 border-dashed border-ink/25 pt-3 text-[11px] font-extrabold text-ink">
-                <Ticket className="h-3.5 w-3.5 shrink-0 text-pink" aria-hidden="true" />
-                <span>{tier.perks}</span>
-              </div>
-            </motion.article>
-          ))}
-        </div>
+                <div className="mt-4 flex items-center gap-1.5 border-t-2 border-dashed border-current/25 pt-3 text-[11px] font-extrabold">
+                  <Ticket className="h-3.5 w-3.5 shrink-0 text-pink" aria-hidden="true" />
+                  <span>{tier.perks}</span>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        )}
 
         {/* Treasurers Contact Desk */}
         {treasurers.length > 0 && (
           <Reveal delay={0.12} className="mt-10">
-            <div className="rounded-[24px] fest-border bg-white p-6 text-ink fest-shadow-cyan sm:p-7">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-dashed border-ink/20 pb-4">
+            <div className="rounded-[24px] fest-border bg-smolder p-6 text-chrome fest-shadow-cyan sm:p-7">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-dashed border-chrome/20 pb-4">
                 <div>
                   <p className="text-[11px] font-black uppercase tracking-widest text-pink">
                     HOW TO GET YOUR PASS
                   </p>
-                  <h3 className="mt-1 font-display text-xl font-black uppercase text-ink">
+                  <h3 className="mt-1 font-display text-xl font-black uppercase text-chrome">
                     CONTACT THE FEST TREASURERS
                   </h3>
                 </div>
-                <span className="rounded-full fest-border bg-lime px-3 py-1 text-xs font-extrabold uppercase text-ink">
+                <span className="rounded-full fest-border bg-lime px-3 py-1 text-xs font-extrabold uppercase text-void">
                   Direct Pass Issuance
                 </span>
               </div>
@@ -133,13 +135,13 @@ export function BoxOfficeSection({
                 {treasurers.map((tr) => (
                   <div
                     key={tr.id}
-                    className="flex flex-col justify-between rounded-2xl fest-border bg-paper p-4 fest-shadow-sm"
+                    className="flex flex-col justify-between rounded-2xl fest-border bg-void p-4 fest-shadow-sm"
                   >
                     <div>
-                      <p className="font-script text-lg font-bold leading-none text-violet">
+                      <p className="font-script text-lg font-bold leading-none text-cyan">
                         {tr.role}
                       </p>
-                      <h4 className="mt-1 font-display text-base font-black text-ink">
+                      <h4 className="mt-1 font-display text-base font-black text-chrome">
                         {tr.name}
                       </h4>
                       {tr.note && (
@@ -149,7 +151,7 @@ export function BoxOfficeSection({
                       )}
                     </div>
 
-                    <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-black text-ink">
+                    <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-black text-lime">
                       <Phone className="h-4 w-4 text-pink" aria-hidden="true" />
                       <span>{tr.phone}</span>
                     </p>

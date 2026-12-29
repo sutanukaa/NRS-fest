@@ -9,7 +9,6 @@ import {
 } from "framer-motion";
 import { Menu, Ticket, X } from "lucide-react";
 import type { NavItem } from "@/types/festival";
-import { FestLogoMark } from "@/components/ui/fest-primitives";
 import { Magnetic } from "@/components/ui/magnetic";
 
 interface StickyNavbarProps {
@@ -99,10 +98,10 @@ export function StickyNavbar({
   return (
     <header
       id="top"
-      className={`sticky top-0 z-50 w-full border-b-[3px] border-ink transition-all duration-200 ${
+      className={`sticky top-0 z-50 w-full border-b-[2.5px] border-chrome transition-all duration-200 ${
         isScrolled
-          ? "bg-paper/98 shadow-[0_4px_0px_rgba(17,17,26,0.14)] backdrop-blur-md"
-          : "bg-paper/92 backdrop-blur-sm"
+          ? "bg-void/95 shadow-[0_4px_0px_rgba(176,38,255,0.35)] backdrop-blur-md"
+          : "bg-void/90 backdrop-blur-sm"
       }`}
     >
       <div
@@ -112,23 +111,12 @@ export function StickyNavbar({
       >
         {/* Brand Lockup */}
         <a href="#top" className="group flex items-center gap-3">
-          <FestLogoMark
-            size={42}
-            className="transition-transform duration-200 group-hover:-rotate-6 group-active:scale-95"
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/ecstacy-logo.jpg"
+            alt={`${brandName} ${editionBadge} — ${subtitle}`}
+            className="h-14 w-auto object-contain mix-blend-lighten transition-transform duration-200 group-hover:scale-105 group-active:scale-95 sm:h-16 md:h-20"
           />
-          <div className="flex flex-col">
-            <div className="flex items-center gap-2">
-              <span className="font-display text-lg font-black tracking-tight text-ink sm:text-xl">
-                {brandName}
-              </span>
-              <span className="rounded-full fest-border bg-pink px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
-                {editionBadge}
-              </span>
-            </div>
-            <span className="font-script text-sm font-bold leading-none text-violet">
-              {subtitle}
-            </span>
-          </div>
         </a>
 
         {/* Desktop Nav */}
@@ -161,7 +149,7 @@ export function StickyNavbar({
                 {!isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-3 bottom-0.5 h-[2.5px] origin-left scale-x-0 rounded-full bg-ink/70 transition-transform duration-200 group-hover:scale-x-100"
+                    className="absolute inset-x-3 bottom-0.5 h-[2.5px] origin-left scale-x-0 rounded-full bg-cyan transition-transform duration-200 group-hover:scale-x-100"
                   />
                 )}
               </a>
@@ -178,7 +166,7 @@ export function StickyNavbar({
               whileHover={{ y: -2 }}
               whileTap={{ y: 1, scale: 0.97 }}
               transition={{ type: "spring", stiffness: 450, damping: 25 }}
-              className="hidden items-center gap-2 rounded-xl fest-border bg-lime px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-ink fest-shadow-sm sm:inline-flex"
+              className="hidden items-center gap-2 rounded-xl fest-border bg-lime px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-void fest-shadow-sm sm:inline-flex"
             >
               <Ticket className="h-4 w-4" aria-hidden="true" />
               <span>{boxOfficeCta.label}</span>
@@ -192,7 +180,7 @@ export function StickyNavbar({
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl fest-border bg-white text-ink fest-shadow-sm lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl fest-border bg-smolder text-chrome fest-shadow-sm lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </motion.button>
@@ -208,7 +196,7 @@ export function StickyNavbar({
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t-[3px] border-ink bg-paper lg:hidden"
+            className="overflow-hidden border-t-[2.5px] border-chrome bg-void lg:hidden"
           >
             <nav aria-label="Mobile Navigation" className="flex flex-col gap-1.5 px-4 py-4">
               {navigation.map((item, idx) => {
@@ -225,8 +213,8 @@ export function StickyNavbar({
                     onClick={() => setMobileOpen(false)}
                     className={`rounded-xl px-3.5 py-2.5 text-base font-bold transition-colors ${
                       isActive
-                        ? "fest-border bg-lime/70 text-ink"
-                        : "text-ink hover:bg-lime/40"
+                        ? "fest-border bg-lime text-void"
+                        : "text-chrome hover:bg-smolder"
                     }`}
                   >
                     {item.label}
@@ -236,7 +224,7 @@ export function StickyNavbar({
               <a
                 href={boxOfficeCta.href}
                 onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl fest-border bg-lime px-4 py-3 text-sm font-extrabold uppercase tracking-wider text-ink fest-shadow-sm active:translate-y-0.5"
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl fest-border bg-lime px-4 py-3 text-sm font-extrabold uppercase tracking-wider text-void fest-shadow-sm active:translate-y-0.5"
               >
                 <Ticket className="h-4 w-4" aria-hidden="true" />
                 <span>{boxOfficeCta.label}</span>

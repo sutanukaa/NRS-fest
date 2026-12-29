@@ -15,16 +15,16 @@ import { SparkleStar } from "@/components/ui/reveal";
 import { StickerBadge } from "@/components/ui/fest-primitives";
 
 const CARD_BG_CLASSES: Record<IntroHighlightCard["bgColor"], string> = {
-  white: "bg-white text-ink",
-  cyan: "bg-cyan text-ink",
-  orange: "bg-orange text-ink",
-  lime: "bg-lime text-ink",
+  white: "bg-smolder text-chrome",
+  cyan: "bg-cyan text-void",
+  orange: "bg-orange text-void",
+  lime: "bg-lime text-void",
 };
 
 function CardIcon({ name }: { name: IntroHighlightCard["iconName"] }) {
-  if (name === "stethoscope") return <Stethoscope className="h-5 w-5 text-ink" aria-hidden="true" />;
-  if (name === "landmark") return <Landmark className="h-5 w-5 text-ink" aria-hidden="true" />;
-  return <Sparkles className="h-5 w-5 text-ink" aria-hidden="true" />;
+  if (name === "stethoscope") return <Stethoscope className="h-5 w-5 text-void" aria-hidden="true" />;
+  if (name === "landmark") return <Landmark className="h-5 w-5 text-void" aria-hidden="true" />;
+  return <Sparkles className="h-5 w-5 text-void" aria-hidden="true" />;
 }
 
 function CountUpStat({
@@ -61,11 +61,11 @@ function CountUpStat({
       ref={ref}
       className={`rounded-2xl fest-border px-5 py-3.5 text-center fest-shadow-sm ${bgClass}`}
     >
-      <p className="font-display text-2xl font-black text-ink sm:text-3xl">
+      <p className="font-display text-2xl font-black sm:text-3xl">
         {shownValue.toLocaleString("en-IN")}
         {suffix}
       </p>
-      <p className="mt-0.5 text-[11px] font-extrabold uppercase tracking-wider text-ink/80">
+      <p className="mt-0.5 text-[11px] font-extrabold uppercase tracking-wider opacity-85">
         {label}
       </p>
     </div>
@@ -137,7 +137,7 @@ export function IntroSection({ intro }: IntroSectionProps) {
           </h2>
 
           <p className="mx-auto mt-6 max-w-2xl text-base font-medium leading-relaxed text-ink-soft sm:text-lg">
-            <span className="mr-1.5 inline-block rounded-md fest-border bg-lime px-2 py-0.5 font-display text-xs font-black uppercase text-ink">
+            <span className="mr-1.5 inline-block rounded-md fest-border bg-lime px-2 py-0.5 font-display text-xs font-black uppercase text-void">
               {intro.highlightedBrand}
             </span>
             {intro.description}
@@ -150,9 +150,9 @@ export function IntroSection({ intro }: IntroSectionProps) {
             intro.stats && intro.stats.length > 0
               ? intro.stats
               : [
-                  { value: 4, label: "Fest Days (Demo)", bgClass: "bg-lime" },
-                  { value: 18, suffix: "+", label: "Events (Demo)", bgClass: "bg-white" },
-                  { value: 5000, suffix: "+", label: "Crowd (Demo)", bgClass: "bg-cyan" },
+                  { value: 5, label: "Fest Days", bgClass: "bg-lime text-void" },
+                  { value: 2, label: "Festival Wings", bgClass: "bg-smolder text-chrome" },
+                  { value: 1000, suffix: "+", label: "Expected Crowd", bgClass: "bg-cyan text-void" },
                 ]
           ).map((stat, idx) => (
             <CountUpStat
@@ -160,7 +160,20 @@ export function IntroSection({ intro }: IntroSectionProps) {
               target={stat.value}
               suffix={stat.suffix}
               label={stat.label}
-              bgClass={stat.bgClass ?? (idx === 0 ? "bg-lime" : idx === 1 ? "bg-white" : "bg-cyan")}
+              bgClass={
+                stat.bgClass === "bg-white"
+                  ? "bg-smolder text-chrome"
+                  : stat.bgClass === "bg-lime"
+                  ? "bg-lime text-void"
+                  : stat.bgClass === "bg-cyan"
+                  ? "bg-cyan text-void"
+                  : stat.bgClass ??
+                    (idx === 0
+                      ? "bg-lime text-void"
+                      : idx === 1
+                      ? "bg-smolder text-chrome"
+                      : "bg-cyan text-void")
+              }
             />
           ))}
         </div>
@@ -211,15 +224,15 @@ export function IntroSection({ intro }: IntroSectionProps) {
                   <CardIcon name={card.iconName} />
                 </div>
 
-                <p className="mt-5 font-script text-xl font-bold text-ink">
+                <p className="mt-5 font-script text-xl font-bold">
                   {card.eyebrow}
                 </p>
 
-                <h3 className="mt-1 font-display text-xl font-black leading-tight text-ink">
+                <h3 className="mt-1 font-display text-xl font-black leading-tight">
                   {card.title}
                 </h3>
 
-                <p className="mt-3 text-sm font-medium leading-relaxed text-ink/90">
+                <p className="mt-3 text-sm font-medium leading-relaxed opacity-90">
                   {card.description}
                 </p>
               </motion.article>

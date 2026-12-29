@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { requireAdmin } from "@/lib/auth/admin";
 import type { MediaAssetRow } from "@/types/database";
 import { EventForm } from "@/components/admin/event-form";
@@ -27,9 +27,9 @@ export default async function NewEventPage() {
 
         <Link
           href="/admin/events"
-          className="rounded-xl border-2 border-ink bg-white px-4 py-2 text-xs font-extrabold uppercase text-ink"
+          className="rounded-xl border-2 border-ink bg-smolder px-4 py-2 text-xs font-extrabold uppercase text-ink"
         >
-          ← Back to Events
+          â† Back to Events
         </Link>
       </div>
 

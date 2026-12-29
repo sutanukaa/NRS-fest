@@ -7,7 +7,6 @@ import { StickyNavbar } from "@/components/public/sticky-navbar";
 import { HeroSection } from "@/components/public/hero-section";
 import { MarqueeStrip } from "@/components/public/marquee-strip";
 import { IntroSection } from "@/components/public/intro-section";
-import { WingsSection } from "@/components/public/wings-section";
 import { LineupSection } from "@/components/public/lineup-section";
 import { ScrapbookSection } from "@/components/public/scrapbook-section";
 import { BoxOfficeSection } from "@/components/public/box-office-section";
@@ -37,14 +36,6 @@ export function FestivalHomepage({ data, eventsStatus = "live" }: FestivalHomepa
         <MarqueeStrip items={data.marquee} />
 
         <IntroSection intro={data.intro} />
-
-        <WingsSection
-          pillLabel={data.wingsSection.pillLabel}
-          headlineStart={data.wingsSection.headlineStart}
-          headlineAccent={data.wingsSection.headlineAccent}
-          wings={data.wingsSection.wings}
-          onSelectWing={(wing) => setLineupFilter(wing)}
-        />
 
         <LineupSection
           pillLabel={data.lineupSection.pillLabel}

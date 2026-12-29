@@ -46,7 +46,7 @@ export function GoogleLoginButton({ nextPath = "/admin" }: { nextPath?: string }
         type="button"
         onClick={handleGoogleSignIn}
         disabled={loading}
-        className="flex w-full items-center justify-center gap-3 rounded-xl fest-border bg-lime px-5 py-3.5 font-display text-xs font-extrabold uppercase tracking-wider text-ink fest-shadow-sm transition-transform hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-75"
+        className="flex w-full items-center justify-center gap-3 rounded-xl fest-border bg-lime px-5 py-3.5 font-display text-xs font-extrabold uppercase tracking-wider text-void fest-shadow-sm transition-transform hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-75"
       >
         {loading ? (
           <>

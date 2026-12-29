@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -62,13 +62,13 @@ export function PagesEditor({ sections }: { sections: SectionItem[] }) {
                 setSavedKey(null);
               }}
               className={`w-full rounded-2xl fest-border p-4 text-left transition-colors ${
-                isActive ? "bg-lime text-ink fest-shadow-sm" : "bg-white text-ink hover:bg-paper"
+                isActive ? "bg-lime text-void fest-shadow-sm" : "bg-smolder text-ink hover:bg-paper"
               }`}
             >
               <p className="font-display text-sm font-black uppercase">{sec.label}</p>
               <p className="mt-1 text-xs font-medium text-ink-soft">{sec.description}</p>
               <p className="mt-1.5 font-mono text-[10px] text-ink-muted">
-                key: {sec.key} {sec.updatedAt ? "• saved in DB" : "• using default"}
+                key: {sec.key} {sec.updatedAt ? "â€¢ saved in DB" : "â€¢ using default"}
               </p>
             </button>
           );
@@ -78,7 +78,7 @@ export function PagesEditor({ sections }: { sections: SectionItem[] }) {
       {/* JSON Section Editor */}
       <form
         onSubmit={handleSave}
-        className="space-y-4 rounded-2xl fest-border bg-white p-6 fest-shadow lg:col-span-8"
+        className="space-y-4 rounded-2xl fest-border bg-smolder p-6 fest-shadow lg:col-span-8"
       >
         <div>
           <h2 className="font-display text-xl font-black uppercase text-ink">
@@ -111,7 +111,7 @@ export function PagesEditor({ sections }: { sections: SectionItem[] }) {
         {savedKey === activeKey && (
           <p
             role="status"
-            className="flex items-center gap-2 rounded-xl fest-border bg-lime/60 px-4 py-2.5 text-xs font-bold text-ink"
+            className="flex items-center gap-2 rounded-xl fest-border bg-lime/60 px-4 py-2.5 text-xs font-bold text-void"
           >
             <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
             <span>Section &ldquo;{activeKey}&rdquo; persisted to Supabase.</span>
@@ -122,7 +122,7 @@ export function PagesEditor({ sections }: { sections: SectionItem[] }) {
           <button
             type="submit"
             disabled={isPending}
-            className="inline-flex items-center gap-2 rounded-xl fest-border bg-cyan px-5 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider text-ink fest-shadow-sm disabled:opacity-70"
+            className="inline-flex items-center gap-2 rounded-xl fest-border bg-cyan px-5 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider text-void fest-shadow-sm disabled:opacity-70"
           >
             {isPending ? (
               <>

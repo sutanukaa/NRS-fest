@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -96,7 +96,7 @@ export function EventForm({ event, mediaAssets }: EventFormProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-6 rounded-2xl fest-border bg-white p-6 fest-shadow"
+      className="space-y-6 rounded-2xl fest-border bg-smolder p-6 fest-shadow"
     >
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
@@ -237,7 +237,7 @@ export function EventForm({ event, mediaAssets }: EventFormProps) {
           <button
             type="button"
             onClick={() => setShowMediaPicker((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 rounded-lg border-2 border-ink bg-cyan px-2.5 py-1 text-[11px] font-extrabold uppercase text-ink"
+            className="inline-flex items-center gap-1.5 rounded-lg border-2 border-ink bg-cyan px-2.5 py-1 text-[11px] font-extrabold uppercase text-void"
           >
             <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{showMediaPicker ? "Hide Media Picker" : "Choose from Media"}</span>
@@ -270,7 +270,7 @@ export function EventForm({ event, mediaAssets }: EventFormProps) {
                       setPosterUrl(asset.public_url);
                       setShowMediaPicker(false);
                     }}
-                    className="overflow-hidden rounded-xl border-2 border-ink bg-white p-1.5 text-left hover:bg-lime"
+                    className="overflow-hidden rounded-xl border-2 border-ink bg-smolder p-1.5 text-left hover:bg-lime"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -301,7 +301,7 @@ export function EventForm({ event, mediaAssets }: EventFormProps) {
       {savedMessage && (
         <p
           role="status"
-          className="flex items-center gap-2 rounded-xl fest-border bg-lime/60 px-4 py-2.5 text-xs font-bold text-ink"
+          className="flex items-center gap-2 rounded-xl fest-border bg-lime/60 px-4 py-2.5 text-xs font-bold text-void"
         >
           <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
           <span>{savedMessage}</span>
@@ -314,7 +314,7 @@ export function EventForm({ event, mediaAssets }: EventFormProps) {
             type="button"
             disabled={isPending}
             onClick={handleDelete}
-            className="inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-white px-4 py-2.5 text-xs font-extrabold uppercase text-pink hover:bg-pink hover:text-white disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-smolder px-4 py-2.5 text-xs font-extrabold uppercase text-pink hover:bg-pink hover:text-white disabled:opacity-60"
           >
             <Trash2 className="h-4 w-4" aria-hidden="true" />
             <span>Delete Event</span>
@@ -326,7 +326,7 @@ export function EventForm({ event, mediaAssets }: EventFormProps) {
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex items-center gap-2 rounded-xl fest-border bg-lime px-6 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider text-ink fest-shadow-sm disabled:opacity-70"
+          className="inline-flex items-center gap-2 rounded-xl fest-border bg-lime px-6 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider text-void fest-shadow-sm disabled:opacity-70"
         >
           {isPending ? (
             <>

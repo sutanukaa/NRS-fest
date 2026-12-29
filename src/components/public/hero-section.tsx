@@ -124,7 +124,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
             initial={prefersReducedMotion ? false : { opacity: 0, x: -14 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.45, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 font-script text-2xl font-bold text-violet sm:text-3xl"
+            className="mt-5 font-script text-2xl font-bold text-cyan sm:text-3xl"
           >
             {hero.presenterLine}
           </motion.p>
@@ -134,7 +134,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-4 max-w-xl rounded-2xl fest-border bg-white p-5 fest-shadow transition-transform duration-200 hover:-translate-y-0.5"
+            className="mt-4 max-w-xl rounded-2xl fest-border bg-smolder p-5 fest-shadow transition-transform duration-200 hover:-translate-y-0.5"
           >
             <p className="text-sm font-medium leading-relaxed text-ink-soft sm:text-base">
               {hero.description}
@@ -155,7 +155,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
                 whileHover={{ x: -2, y: -2 }}
                 whileTap={{ x: 1, y: 1, scale: 0.98 }}
                 transition={{ type: "spring", stiffness: 450, damping: 25 }}
-                className="inline-flex items-center gap-2.5 rounded-2xl fest-border bg-pink px-6 py-3.5 font-display text-sm font-extrabold uppercase tracking-wide text-white fest-shadow"
+                className="inline-flex items-center gap-2.5 rounded-2xl fest-border bg-pink px-6 py-3.5 font-display text-sm font-extrabold uppercase tracking-wide text-chrome fest-shadow"
               >
                 <Ticket className="h-5 w-5" aria-hidden="true" />
                 <span>{hero.primaryCta.label}</span>
@@ -168,7 +168,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
                 whileHover={{ x: -2, y: -2 }}
                 whileTap={{ x: 1, y: 1, scale: 0.98 }}
                 transition={{ type: "spring", stiffness: 450, damping: 25 }}
-                className="inline-flex items-center gap-2.5 rounded-2xl fest-border bg-cyan px-6 py-3.5 font-display text-sm font-extrabold uppercase tracking-wide text-ink fest-shadow"
+                className="inline-flex items-center gap-2.5 rounded-2xl fest-border bg-cyan px-6 py-3.5 font-display text-sm font-extrabold uppercase tracking-wide text-void fest-shadow"
               >
                 <Calendar className="h-5 w-5" aria-hidden="true" />
                 <span>{hero.secondaryCta.label}</span>
@@ -210,13 +210,13 @@ export function HeroSection({ hero }: HeroSectionProps) {
                   : { y: [-2, 4, -2], rotate: [-3, -1.5, -3] }
               }
               transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -left-3 -top-5 z-20 rounded-xl fest-border bg-lime px-4 py-1.5 font-script text-lg font-bold text-ink fest-shadow-sm sm:-left-6"
+              className="absolute -left-3 -top-5 z-20 rounded-xl fest-border bg-lime px-4 py-1.5 font-script text-lg font-bold text-void fest-shadow-sm sm:-left-6"
             >
               {hero.artworkSticker}
             </motion.div>
 
             {/* Dark Artwork Card */}
-            <div className="relative overflow-hidden rounded-[26px] fest-border bg-ink p-6 text-white fest-shadow-lg sm:p-7">
+            <div className="relative overflow-hidden rounded-[26px] fest-border bg-smolder p-6 text-chrome fest-shadow-lg sm:p-7">
               <div className="relative mx-auto flex h-64 items-center justify-center sm:h-72">
                 <svg
                   viewBox="0 0 320 260"
@@ -296,9 +296,9 @@ export function HeroSection({ hero }: HeroSectionProps) {
                     href="#event-lineup"
                     whileHover={{ scale: 1.05, y: -1 }}
                     whileTap={{ scale: 0.96 }}
-                    className="inline-flex items-center gap-1.5 rounded-xl fest-border bg-lime px-3.5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-ink"
+                    className="inline-flex items-center gap-1.5 rounded-xl fest-border bg-lime px-3.5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-void"
                   >
-                    <Play className="h-3.5 w-3.5 fill-ink" aria-hidden="true" />
+                    <Play className="h-3.5 w-3.5 fill-void" aria-hidden="true" />
                     <span>{hero.artworkActionLabel}</span>
                   </motion.a>
                 </Magnetic>
@@ -313,7 +313,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
                   : { y: [2, -4, 2], rotate: [2, 0.5, 2] }
               }
               transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -bottom-4 right-3 z-20 rounded-full fest-border bg-cyan px-4 py-1.5 text-xs font-black uppercase tracking-wider text-ink fest-shadow-sm"
+              className="absolute -bottom-4 right-3 z-20 rounded-full fest-border bg-cyan px-4 py-1.5 text-xs font-black uppercase tracking-wider text-void fest-shadow-sm"
             >
               <span className="inline-flex items-center gap-1.5">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />

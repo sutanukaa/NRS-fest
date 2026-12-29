@@ -37,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${unbounded.variable} ${plusJakarta.variable} ${caveat.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-paper text-ink selection:bg-lime selection:text-ink">
+      <body className="min-h-full flex flex-col bg-void text-chrome selection:bg-lime selection:text-void">
         <MotionProvider>
           <CustomCursor />
           {children}

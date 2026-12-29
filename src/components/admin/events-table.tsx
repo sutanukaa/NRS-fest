@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
@@ -69,7 +69,7 @@ export function EventsTable({ initialEvents }: { initialEvents: EventRow[] }) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search events..."
-            className="w-full rounded-xl fest-border bg-white py-2 pl-9 pr-3 text-sm font-medium text-ink"
+            className="w-full rounded-xl fest-border bg-smolder py-2 pl-9 pr-3 text-sm font-medium text-ink"
           />
         </div>
 
@@ -80,7 +80,7 @@ export function EventsTable({ initialEvents }: { initialEvents: EventRow[] }) {
               type="button"
               onClick={() => setStatusFilter(status)}
               className={`rounded-xl border-2 border-ink px-3 py-1.5 text-xs font-extrabold uppercase ${
-                statusFilter === status ? "bg-ink text-lime" : "bg-white text-ink"
+                statusFilter === status ? "bg-ink text-lime" : "bg-smolder text-ink"
               }`}
             >
               {status}
@@ -99,7 +99,7 @@ export function EventsTable({ initialEvents }: { initialEvents: EventRow[] }) {
       )}
 
       {filtered.length === 0 ? (
-        <div className="rounded-2xl fest-border bg-white p-10 text-center fest-shadow-sm">
+        <div className="rounded-2xl fest-border bg-smolder p-10 text-center fest-shadow-sm">
           <p className="font-display text-base font-black text-ink">
             No matching events found.
           </p>
@@ -108,7 +108,7 @@ export function EventsTable({ initialEvents }: { initialEvents: EventRow[] }) {
           </p>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-2xl fest-border bg-white fest-shadow">
+        <div className="overflow-x-auto rounded-2xl fest-border bg-smolder fest-shadow">
           <table className="w-full text-left text-sm">
             <thead className="border-b-[3px] border-ink bg-paper text-xs font-black uppercase tracking-wider text-ink">
               <tr>
@@ -132,7 +132,7 @@ export function EventsTable({ initialEvents }: { initialEvents: EventRow[] }) {
                       <span
                         className={`rounded-full border-2 border-ink px-2.5 py-0.5 text-[10px] font-black uppercase ${
                           ev.category === "academic"
-                            ? "bg-cyan text-ink"
+                            ? "bg-cyan text-void"
                             : "bg-pink text-white"
                         }`}
                       >
@@ -143,7 +143,7 @@ export function EventsTable({ initialEvents }: { initialEvents: EventRow[] }) {
                       <span
                         className={`rounded-full border-2 border-ink px-2.5 py-0.5 text-[10px] font-black uppercase ${
                           ev.status === "published"
-                            ? "bg-lime text-ink"
+                            ? "bg-lime text-void"
                             : "bg-paper text-ink-muted"
                         }`}
                       >
@@ -151,7 +151,7 @@ export function EventsTable({ initialEvents }: { initialEvents: EventRow[] }) {
                       </span>
                     </td>
                     <td className="px-4 py-3 text-xs font-medium text-ink-soft">
-                      {ev.venue || "—"}
+                      {ev.venue || "â€”"}
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-end gap-2">
@@ -174,7 +174,7 @@ export function EventsTable({ initialEvents }: { initialEvents: EventRow[] }) {
 
                         <Link
                           href={`/admin/events/${ev.id}`}
-                          className="inline-flex items-center gap-1 rounded-lg border-2 border-ink bg-cyan px-2.5 py-1 text-xs font-bold text-ink"
+                          className="inline-flex items-center gap-1 rounded-lg border-2 border-ink bg-cyan px-2.5 py-1 text-xs font-bold text-void"
                         >
                           <Edit3 className="h-3.5 w-3.5" />
                           <span>Edit</span>
@@ -184,7 +184,7 @@ export function EventsTable({ initialEvents }: { initialEvents: EventRow[] }) {
                           type="button"
                           disabled={isBusy}
                           onClick={() => handleDelete(ev)}
-                          className="inline-flex items-center gap-1 rounded-lg border-2 border-ink bg-white px-2.5 py-1 text-xs font-bold text-pink hover:bg-pink hover:text-white disabled:opacity-60"
+                          className="inline-flex items-center gap-1 rounded-lg border-2 border-ink bg-smolder px-2.5 py-1 text-xs font-bold text-pink hover:bg-pink hover:text-white disabled:opacity-60"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                           <span>Delete</span>

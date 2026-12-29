@@ -16,13 +16,13 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
   const session = await requireAdmin();
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
-      <header className="sticky top-0 z-40 border-b-[3px] border-ink bg-white">
+    <div className="min-h-screen bg-void text-chrome">
+      <header className="sticky top-0 z-40 border-b-[2.5px] border-chrome bg-smolder">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <FestLogoMark size={36} />
             <div>
-              <span className="font-display text-base font-black uppercase text-ink">
+              <span className="font-display text-base font-black uppercase text-chrome">
                 Festival CMS
               </span>
               <p className="text-[11px] font-bold text-ink-muted">
@@ -38,7 +38,7 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="inline-flex items-center gap-1.5 rounded-xl border-2 border-ink bg-paper px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-ink transition-colors hover:bg-lime"
+                  className="inline-flex items-center gap-1.5 rounded-xl border-2 border-chrome bg-void px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-chrome transition-colors hover:bg-lime hover:text-void"
                 >
                   <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{item.label}</span>
@@ -49,7 +49,7 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
             {session.admin.role === "super_admin" && (
               <Link
                 href="/admin/admins"
-                className="inline-flex items-center gap-1.5 rounded-xl border-2 border-ink bg-paper px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-ink transition-colors hover:bg-lime"
+                className="inline-flex items-center gap-1.5 rounded-xl border-2 border-chrome bg-void px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-chrome transition-colors hover:bg-lime hover:text-void"
               >
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Admins</span>
@@ -58,7 +58,7 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
 
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-xl border-2 border-ink bg-cyan px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-ink"
+              className="inline-flex items-center gap-1.5 rounded-xl border-2 border-chrome bg-cyan px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-void"
             >
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Public Site</span>
@@ -67,7 +67,7 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
             <form action={signOutAction}>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 rounded-xl border-2 border-ink bg-ink px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-pink"
+                className="inline-flex items-center gap-1.5 rounded-xl border-2 border-chrome bg-pink px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-chrome hover:bg-violet"
               >
                 <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Sign Out</span>

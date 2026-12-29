@@ -79,8 +79,8 @@ export function WingsSection({
                 whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
                 className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-[24px] fest-border p-6 transition-shadow duration-200 sm:p-8 ${
                   isCyan
-                    ? "bg-dots-cyan text-ink fest-shadow-lime hover:shadow-[9px_9px_0px_var(--lime)]"
-                    : "bg-dots-pink text-white fest-shadow-cyan hover:shadow-[9px_9px_0px_var(--cyan)]"
+                    ? "bg-dots-cyan text-void fest-shadow-lime hover:shadow-[9px_9px_0px_var(--flame-ion)]"
+                    : "bg-dots-pink text-chrome fest-shadow-cyan hover:shadow-[9px_9px_0px_var(--wing-cryo)]"
                 }`}
               >
                 {/* Decorative Illustration entering on a diagonal path */}
@@ -110,20 +110,20 @@ export function WingsSection({
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-full fest-border px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider ${
-                        isCyan ? "bg-ink text-white" : "bg-lime text-ink"
+                        isCyan ? "bg-void text-chrome" : "bg-lime text-void"
                       }`}
                     >
                       {isCyan ? (
                         <Microscope className="h-3.5 w-3.5 text-cyan" aria-hidden="true" />
                       ) : (
-                        <Music2 className="h-3.5 w-3.5 text-ink" aria-hidden="true" />
+                        <Music2 className="h-3.5 w-3.5 text-void" aria-hidden="true" />
                       )}
                       {wing.badgeLabel}
                     </span>
 
                     <span
                       className={`font-script text-xl font-bold -rotate-2 transition-transform duration-200 group-hover:rotate-0 ${
-                        isCyan ? "text-ink" : "text-lime"
+                        isCyan ? "text-void" : "text-lime"
                       }`}
                     >
                       {wing.scriptNote}
@@ -145,14 +145,14 @@ export function WingsSection({
                       ease: [0.22, 1, 0.36, 1],
                     }}
                     className={`mt-5 font-display text-2xl font-black uppercase tracking-tight sm:text-4xl ${
-                      isCyan ? "text-ink" : "text-white drop-shadow-[2px_2px_0px_#11111A]"
+                      isCyan ? "text-void" : "text-chrome drop-shadow-[2px_2px_0px_#09060e]"
                     }`}
                   >
                     {wing.title}
                   </motion.h3>
 
                   {/* Description Box */}
-                  <div className="mt-4 rounded-2xl fest-border bg-paper p-4 text-sm font-medium leading-relaxed text-ink">
+                  <div className="mt-4 rounded-2xl fest-border bg-smolder p-4 text-sm font-medium leading-relaxed text-chrome">
                     {wing.description}
                   </div>
 
@@ -169,11 +169,11 @@ export function WingsSection({
                           delay: 0.24 + itemIdx * 0.08,
                           ease: [0.22, 1, 0.36, 1],
                         }}
-                        className="flex items-center gap-3 rounded-xl fest-border bg-white px-4 py-2.5 text-sm font-bold text-ink fest-shadow-sm transition-transform duration-150 group-hover:translate-x-0.5"
+                        className="flex items-center gap-3 rounded-xl fest-border bg-void px-4 py-2.5 text-sm font-bold text-chrome fest-shadow-sm transition-transform duration-150 group-hover:translate-x-0.5"
                       >
                         <span
-                          className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full fest-border text-xs font-black ${
-                            isCyan ? "bg-lime text-ink" : "bg-orange text-ink"
+                          className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full fest-border text-xs font-black text-void ${
+                            isCyan ? "bg-lime" : "bg-orange"
                           }`}
                         >
                           {isCyan ? (
@@ -198,7 +198,7 @@ export function WingsSection({
                       transition={{ type: "spring", stiffness: 450, damping: 25 }}
                       onClick={() => handleExplore(wing.id)}
                       className={`inline-flex items-center gap-2 rounded-xl fest-border px-5 py-3 font-display text-xs font-extrabold uppercase tracking-wider fest-shadow-sm ${
-                        isCyan ? "bg-ink text-white" : "bg-lime text-ink"
+                        isCyan ? "bg-void text-chrome" : "bg-lime text-void"
                       }`}
                     >
                       <span>{wing.ctaLabel}</span>

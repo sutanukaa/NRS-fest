@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -88,7 +88,7 @@ export function MediaManager({ assets }: { assets: MediaAssetRow[] }) {
       {/* Upload Form */}
       <form
         onSubmit={handleUpload}
-        className="flex flex-wrap items-end justify-between gap-4 rounded-2xl fest-border bg-white p-5 fest-shadow"
+        className="flex flex-wrap items-end justify-between gap-4 rounded-2xl fest-border bg-smolder p-5 fest-shadow"
       >
         <div className="flex-1 min-w-[220px]">
           <label
@@ -109,7 +109,7 @@ export function MediaManager({ assets }: { assets: MediaAssetRow[] }) {
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex items-center gap-2 rounded-xl fest-border bg-lime px-5 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider text-ink fest-shadow-sm disabled:opacity-70"
+          className="inline-flex items-center gap-2 rounded-xl fest-border bg-lime px-5 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider text-void fest-shadow-sm disabled:opacity-70"
         >
           {isPending && !busyId ? (
             <>
@@ -136,7 +136,7 @@ export function MediaManager({ assets }: { assets: MediaAssetRow[] }) {
 
       {/* Assets Grid */}
       {assets.length === 0 ? (
-        <div className="rounded-2xl fest-border bg-white p-10 text-center fest-shadow-sm">
+        <div className="rounded-2xl fest-border bg-smolder p-10 text-center fest-shadow-sm">
           <p className="font-display text-base font-black text-ink">
             No media assets uploaded yet.
           </p>
@@ -151,7 +151,7 @@ export function MediaManager({ assets }: { assets: MediaAssetRow[] }) {
             return (
               <div
                 key={asset.id}
-                className="flex flex-col justify-between overflow-hidden rounded-2xl fest-border bg-white fest-shadow-sm"
+                className="flex flex-col justify-between overflow-hidden rounded-2xl fest-border bg-smolder fest-shadow-sm"
               >
                 <div className="h-40 border-b-2 border-ink bg-paper">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -167,14 +167,14 @@ export function MediaManager({ assets }: { assets: MediaAssetRow[] }) {
                     {asset.file_name}
                   </p>
                   <p className="mt-0.5 text-[11px] font-medium text-ink-muted">
-                    {asset.mime_type} • {(asset.size_bytes / 1024).toFixed(1)} KB
+                    {asset.mime_type} â€¢ {(asset.size_bytes / 1024).toFixed(1)} KB
                   </p>
 
                   <div className="mt-3 flex items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => handleCopy(asset)}
-                      className="inline-flex items-center gap-1 rounded-lg border-2 border-ink bg-cyan px-2.5 py-1 text-[11px] font-extrabold text-ink"
+                      className="inline-flex items-center gap-1 rounded-lg border-2 border-ink bg-cyan px-2.5 py-1 text-[11px] font-extrabold text-void"
                     >
                       {copiedId === asset.id ? (
                         <>
@@ -193,7 +193,7 @@ export function MediaManager({ assets }: { assets: MediaAssetRow[] }) {
                       type="button"
                       disabled={isDeleting}
                       onClick={() => handleDelete(asset)}
-                      className="inline-flex items-center gap-1 rounded-lg border-2 border-ink bg-white px-2.5 py-1 text-[11px] font-extrabold text-pink hover:bg-pink hover:text-white disabled:opacity-60"
+                      className="inline-flex items-center gap-1 rounded-lg border-2 border-ink bg-smolder px-2.5 py-1 text-[11px] font-extrabold text-pink hover:bg-pink hover:text-white disabled:opacity-60"
                     >
                       {isDeleting ? (
                         <Loader2 className="h-3 w-3 animate-spin" />

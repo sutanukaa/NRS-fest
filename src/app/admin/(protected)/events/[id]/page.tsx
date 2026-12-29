@@ -40,7 +40,7 @@ export default async function EditEventPage({
 
         <Link
           href="/admin/events"
-          className="rounded-xl border-2 border-ink bg-white px-4 py-2 text-xs font-extrabold uppercase text-ink"
+          className="rounded-xl border-2 border-chrome bg-smolder px-4 py-2 text-xs font-extrabold uppercase text-chrome"
         >
           ← Back to Events
         </Link>

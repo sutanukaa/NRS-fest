@@ -24,7 +24,7 @@ async function LoginContent({
     params.next && params.next.startsWith("/") ? params.next : "/admin";
 
   return (
-    <div className="w-full max-w-md rounded-[24px] fest-border bg-white p-7 fest-shadow-lg">
+    <div className="w-full max-w-md rounded-[24px] fest-border bg-smolder p-7 text-chrome fest-shadow-lg">
       <div className="flex items-center gap-3">
         <FestLogoMark size={42} />
         <div>
@@ -83,7 +83,7 @@ export default function AdminLoginPage({
     <main className="flex min-h-screen items-center justify-center bg-dots-paper p-4">
       <Suspense
         fallback={
-          <div className="rounded-2xl fest-border bg-white p-6 text-sm font-bold text-ink">
+          <div className="rounded-2xl fest-border bg-smolder p-6 text-sm font-bold text-ink">
             Loading login...
           </div>
         }

@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/auth/admin";
+﻿import { requireAdmin } from "@/lib/auth/admin";
 import { FESTIVAL_MOCK_DATA } from "@/data/festival-mock";
 import type { FestivalContentRow } from "@/types/database";
 import { PagesEditor, type SectionItem } from "@/components/admin/pages-editor";
@@ -48,7 +48,7 @@ export default async function AdminPagesEditorPage() {
           ...FESTIVAL_MOCK_DATA.intro,
           stats: FESTIVAL_MOCK_DATA.intro.stats ?? [
             { value: 4, label: "Fest Days (Demo)", bgClass: "bg-lime" },
-            { value: 18, suffix: "+", label: "Events (Demo)", bgClass: "bg-white" },
+            { value: 18, suffix: "+", label: "Events (Demo)", bgClass: "bg-smolder" },
             { value: 5000, suffix: "+", label: "Crowd (Demo)", bgClass: "bg-cyan" },
           ],
         } as unknown as Record<string, unknown>),

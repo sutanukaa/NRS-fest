@@ -43,10 +43,10 @@ const POSTER_THEMES: Record<FestivalEvent["artworkTheme"], string> = {
 };
 
 const CTA_COLOR_CLASSES: Record<FestivalEvent["ctaColor"], string> = {
-  cyan: "bg-cyan text-ink",
-  lime: "bg-lime text-ink",
-  pink: "bg-pink text-white",
-  orange: "bg-orange text-ink",
+  cyan: "bg-cyan text-void",
+  lime: "bg-lime text-void",
+  pink: "bg-pink text-chrome",
+  orange: "bg-orange text-void",
 };
 
 function EventIcon({
@@ -144,14 +144,14 @@ export function LineupSection({
                   aria-selected={isActive}
                   onClick={() => onFilterChange(tab.id)}
                   className={`relative rounded-xl fest-border px-4 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider fest-shadow-sm transition-transform hover:-translate-y-0.5 active:translate-y-0 ${
-                    isActive ? "text-lime" : "bg-white text-ink"
+                    isActive ? "text-void" : "bg-smolder text-chrome"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="lineup-filter-pill"
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-[9px] bg-ink"
+                      className="absolute inset-0 rounded-[9px] bg-lime"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
@@ -169,7 +169,7 @@ export function LineupSection({
         )}
 
         {filteredEvents.length === 0 ? (
-          <div className="mt-10 rounded-2xl fest-border bg-white p-10 text-center fest-shadow">
+          <div className="mt-10 rounded-2xl fest-border bg-smolder p-10 text-center fest-shadow">
             <p className="font-display text-lg font-bold text-ink">
               {eventsStatus === "empty"
                 ? "No published events yet."
@@ -219,7 +219,7 @@ export function LineupSection({
                   exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
                   whileHover={prefersReducedMotion ? undefined : { y: -6, rotate: idx % 2 === 0 ? -0.6 : 0.6 }}
                   whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
-                  className="group flex h-full flex-col overflow-hidden rounded-[22px] fest-border bg-white fest-shadow transition-shadow duration-200 hover:shadow-[8px_8px_0px_var(--ink)]"
+                  className="group flex h-full flex-col overflow-hidden rounded-[22px] fest-border bg-smolder fest-shadow transition-shadow duration-200 hover:shadow-[8px_8px_0px_var(--wing-cryo)]"
                 >
                   {/* Poster Visual Header with clip-path wipe + hover zoom */}
                   <motion.div
@@ -262,20 +262,20 @@ export function LineupSection({
                       <span
                         className={`rounded-full fest-border px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${
                           ev.wing === "academic"
-                            ? "bg-cyan text-ink"
-                            : "bg-pink text-white"
+                            ? "bg-cyan text-void"
+                            : "bg-pink text-chrome"
                         }`}
                       >
                         {ev.wingLabel}
                       </span>
 
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl fest-border bg-white text-ink fest-shadow-sm transition-transform duration-200 group-hover:rotate-6">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl fest-border bg-void text-lime fest-shadow-sm transition-transform duration-200 group-hover:rotate-6">
                         <EventIcon name={ev.iconName} className="h-4 w-4" />
                       </span>
                     </div>
 
                     <div className="pointer-events-none absolute bottom-3 left-3.5 z-10">
-                      <span className="inline-block rounded-lg fest-border bg-ink px-2.5 py-1 text-[11px] font-bold text-lime">
+                      <span className="inline-block rounded-lg fest-border bg-void px-2.5 py-1 text-[11px] font-bold text-lime">
                         {ev.dateTime}
                       </span>
                     </div>
@@ -284,7 +284,7 @@ export function LineupSection({
                   {/* Card Body */}
                   <div className="flex flex-1 flex-col justify-between p-4">
                     <div>
-                      <h3 className="font-display text-lg font-black leading-snug text-ink">
+                      <h3 className="font-display text-lg font-black leading-snug text-chrome">
                         {ev.title}
                       </h3>
                       <p className="mt-2 text-xs font-medium leading-relaxed text-ink-muted">
@@ -293,8 +293,8 @@ export function LineupSection({
                     </div>
 
                     <div className="mt-4">
-                      <div className="flex items-center justify-between gap-2 border-t-2 border-dashed border-ink/20 pt-3 text-[11px] font-bold text-ink">
-                        <span className="truncate rounded-md bg-lime/70 px-2 py-0.5">
+                      <div className="flex items-center justify-between gap-2 border-t-2 border-dashed border-chrome/20 pt-3 text-[11px] font-bold text-chrome">
+                        <span className="truncate rounded-md bg-lime px-2 py-0.5 text-void">
                           {ev.venue}
                         </span>
                         <span className="shrink-0 text-ink-muted">{ev.teamSize}</span>
@@ -344,14 +344,14 @@ export function LineupSection({
               exit={prefersReducedMotion ? { opacity: 0 } : { scale: 0.95, opacity: 0, y: 10 }}
               transition={{ type: "spring", stiffness: 380, damping: 28 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[24px] fest-border bg-paper p-6 fest-shadow-lg sm:p-7"
+              className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[24px] fest-border bg-smolder p-6 text-chrome fest-shadow-lg sm:p-7"
             >
               <button
                 ref={closeButtonRef}
                 type="button"
                 onClick={() => setSelectedEvent(null)}
                 aria-label="Close event details"
-                className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-xl fest-border bg-white text-ink fest-shadow-sm transition-colors hover:bg-pink hover:text-white active:scale-95"
+                className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-xl fest-border bg-void text-chrome fest-shadow-sm transition-colors hover:bg-pink hover:text-chrome active:scale-95"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -360,14 +360,14 @@ export function LineupSection({
                 <span
                   className={`rounded-full fest-border px-3 py-0.5 text-xs font-black uppercase ${
                     selectedEvent.wing === "academic"
-                      ? "bg-cyan text-ink"
-                      : "bg-pink text-white"
+                      ? "bg-cyan text-void"
+                      : "bg-pink text-chrome"
                   }`}
                 >
                   {selectedEvent.wingLabel}
                 </span>
                 {selectedEvent.prizeNote && (
-                  <span className="rounded-full fest-border bg-lime px-3 py-0.5 text-xs font-black uppercase text-ink">
+                  <span className="rounded-full fest-border bg-lime px-3 py-0.5 text-xs font-black uppercase text-void">
                     {selectedEvent.prizeNote}
                   </span>
                 )}
@@ -375,7 +375,7 @@ export function LineupSection({
 
               <h3
                 id="event-modal-title"
-                className="mt-4 font-display text-2xl font-black leading-tight text-ink"
+                className="mt-4 font-display text-2xl font-black leading-tight text-chrome"
               >
                 {selectedEvent.title}
               </h3>
@@ -391,7 +391,7 @@ export function LineupSection({
                 </div>
               )}
 
-              <div className="mt-4 grid grid-cols-1 gap-2 rounded-xl fest-border bg-white p-3.5 text-xs font-bold text-ink sm:grid-cols-3">
+              <div className="mt-4 grid grid-cols-1 gap-2 rounded-xl fest-border bg-void p-3.5 text-xs font-bold text-chrome sm:grid-cols-3">
                 <div className="flex items-center gap-1.5">
                   <Calendar className="h-4 w-4 text-pink" aria-hidden="true" />
                   <span>{selectedEvent.dateTime}</span>
@@ -433,7 +433,7 @@ export function LineupSection({
                 <button
                   type="button"
                   onClick={() => setSelectedEvent(null)}
-                  className="rounded-xl fest-border bg-white px-4 py-2.5 text-xs font-extrabold uppercase text-ink transition-colors hover:bg-paper-blush active:scale-95"
+                  className="rounded-xl fest-border bg-void px-4 py-2.5 text-xs font-extrabold uppercase text-chrome transition-colors hover:bg-violet active:scale-95"
                 >
                   Close
                 </button>
@@ -444,7 +444,7 @@ export function LineupSection({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setSelectedEvent(null)}
-                    className="inline-flex items-center gap-2 rounded-xl fest-border bg-lime px-5 py-2.5 font-display text-xs font-extrabold uppercase text-ink fest-shadow-sm transition-transform hover:-translate-y-0.5 active:scale-95"
+                    className="inline-flex items-center gap-2 rounded-xl fest-border bg-lime px-5 py-2.5 font-display text-xs font-extrabold uppercase text-void fest-shadow-sm transition-transform hover:-translate-y-0.5 active:scale-95"
                   >
                     <span>Register</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -453,7 +453,7 @@ export function LineupSection({
                   <a
                     href={selectedEvent.registrationUrl || "#box-office"}
                     onClick={() => setSelectedEvent(null)}
-                    className="inline-flex items-center gap-2 rounded-xl fest-border bg-lime px-5 py-2.5 font-display text-xs font-extrabold uppercase text-ink fest-shadow-sm transition-transform hover:-translate-y-0.5 active:scale-95"
+                    className="inline-flex items-center gap-2 rounded-xl fest-border bg-lime px-5 py-2.5 font-display text-xs font-extrabold uppercase text-void fest-shadow-sm transition-transform hover:-translate-y-0.5 active:scale-95"
                   >
                     <span>Go to Box Office</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

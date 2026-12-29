@@ -13,7 +13,6 @@ export const FESTIVAL_MOCK_DATA: FestivalSiteData = {
   },
   navigation: [
     { id: "spirit", label: "NRS Spirit", href: "#campus-spirit" },
-    { id: "wings", label: "2 Wings", href: "#festival-wings" },
     { id: "lineup", label: "Event Lineup", href: "#event-lineup" },
     { id: "scrapbook", label: "Scrapbook Vault", href: "#scrapbook-vault" },
     { id: "contact", label: "Zine Wall", href: "#contact-wall" },
@@ -131,7 +130,7 @@ export const FESTIVAL_MOCK_DATA: FestivalSiteData = {
     headline: "THE SCRAPBOOK VAULT",
     description:
       "Photos and videos from campus editions—organised across Academia (Mediquerium) and Cultural (Ecstacy). Media will be updated soon.",
-    editions: ["ALL MEMORIES", "ACADEMIA", "CULTURAL"],
+    editions: ["ACADEMIA", "CULTURAL"],
     entries: [
       {
         id: "sb-1",
@@ -153,66 +152,16 @@ export const FESTIVAL_MOCK_DATA: FestivalSiteData = {
         isVideo: true,
         artworkTheme: "ink",
       },
-      {
-        id: "sb-3",
-        edition: "CULTURAL",
-        tag: "CULTURAL",
-        title: "Backstage & Campus Frames (Placeholder)",
-        caption: "Candid backstage memories, rehearsals, and crowd shots will be uploaded here.",
-        tapeColor: "lime",
-        artworkTheme: "orange",
-      },
     ],
   },
   boxOfficeSection: {
     pillLabel: "PASSES & TREASURERS DESK",
     headline: "FESTIVAL BOX OFFICE",
     subtitle:
-      "Choose from the Total Fest Pass or the 3 Mediquerium pass tiers below. Contact our festival treasurers directly to collect your pass.",
+      "Contact our festival treasurers directly to collect your pass.",
     salesEnabled: false,
     salesNotice: "Direct Issuance via Treasurers — Contact details listed below.",
-    tiers: [
-      {
-        id: "total-pass",
-        badge: "ALL-ACCESS",
-        badgeColor: "pink",
-        cardBg: "lime",
-        priceLabel: "TBA",
-        title: "Total Fest Pass",
-        description: "Complete access covering both Mediquerium (Academic) and Ecstacy (Cultural) across all 5 days.",
-        perks: "Full 5-Day Access (Details TBA)",
-      },
-      {
-        id: "mediquerium-tier-1",
-        badge: "MEDIQUERIUM 1",
-        badgeColor: "cyan",
-        cardBg: "white",
-        priceLabel: "TBA",
-        title: "Mediquerium Pass — Type 1",
-        description: "Mediquerium academic pass tier 1. Final inclusions and pricing will be updated soon.",
-        perks: "Inclusions TBA",
-      },
-      {
-        id: "mediquerium-tier-2",
-        badge: "MEDIQUERIUM 2",
-        badgeColor: "orange",
-        cardBg: "lime",
-        priceLabel: "TBA",
-        title: "Mediquerium Pass — Type 2",
-        description: "Mediquerium academic pass tier 2. Final inclusions and pricing will be updated soon.",
-        perks: "Inclusions TBA",
-      },
-      {
-        id: "mediquerium-tier-3",
-        badge: "MEDIQUERIUM 3",
-        badgeColor: "violet",
-        cardBg: "white",
-        priceLabel: "TBA",
-        title: "Mediquerium Pass — Type 3",
-        description: "Mediquerium academic pass tier 3. Final inclusions and pricing will be updated soon.",
-        perks: "Inclusions TBA",
-      },
-    ],
+    tiers: [],
     treasurers: [
       {
         id: "tr-1",
@@ -255,15 +204,6 @@ export const FESTIVAL_MOCK_DATA: FestivalSiteData = {
         org: "NRSMC Academic Wing",
         phone: "+91 00000 00002 (Placeholder)",
         accent: "cyan",
-      },
-      {
-        id: "ct-3",
-        initials: "U3",
-        role: "Ecstacy Desk (Placeholder)",
-        name: "Union Placeholder 3",
-        org: "NRSMC Cultural Wing",
-        phone: "+91 00000 00003 (Placeholder)",
-        accent: "lime",
       },
     ],
     venueAddress:
