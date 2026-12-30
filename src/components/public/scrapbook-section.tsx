@@ -35,21 +35,13 @@ export function ScrapbookSection({
   pillLabel,
   headline,
   description,
-  editions,
   entries,
 }: ScrapbookSectionProps) {
-  const [activeEdition, setActiveEdition] = useState<string>(editions[0] ?? "ACADEMIA");
-  const [activeYear, setActiveYear] = useState<"ALL" | "2026" | "older">("ALL");
   const [selectedMemory, setSelectedMemory] = useState<ScrapbookEntry | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  const visibleEntries = entries.filter((entry) => {
-    const matchesEdition = entry.edition === activeEdition;
-    const entryYear = entry.yearGroup ?? "2026";
-    const matchesYear = activeYear === "ALL" || entryYear === activeYear;
-    return matchesEdition && matchesYear;
-  });
+  const visibleEntries = entries;
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -84,70 +76,6 @@ export function ScrapbookSection({
           <p className="mt-4 text-sm font-medium leading-relaxed text-ink-soft sm:text-base">
             {description}
           </p>
-
-          {/* Edition Filter Pills */}
-          <div
-            role="tablist"
-            aria-label="Filter scrapbook memories by edition"
-            className="mt-7 flex flex-wrap items-center justify-center gap-2.5"
-          >
-            {editions.map((ed) => {
-              const isActive = activeEdition === ed;
-              return (
-                <button
-                  key={ed}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveEdition(ed)}
-                  className={`relative rounded-full fest-border px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider transition-transform hover:-translate-y-0.5 active:translate-y-0 ${
-                    isActive ? "text-void fest-shadow-sm" : "bg-void text-chrome"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="scrapbook-filter-pill"
-                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-lime"
-                    />
-                  )}
-                  <span className="relative z-10">{ed}</span>
-                </button>
-              );
-            })}
-          </div>
-          {/* Year Filter Pills (2026 / Older) */}
-          <div
-            role="tablist"
-            aria-label="Filter scrapbook memories by year"
-            className="mt-3 flex flex-wrap items-center justify-center gap-2"
-          >
-            {(
-              [
-                { id: "ALL", label: "ALL YEARS" },
-                { id: "2026", label: "2026" },
-                { id: "older", label: "OLDER" },
-              ] as const
-            ).map((yr) => {
-              const isYearActive = activeYear === yr.id;
-              return (
-                <button
-                  key={yr.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isYearActive}
-                  onClick={() => setActiveYear(yr.id)}
-                  className={`rounded-full border-2 border-chrome px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider transition-colors ${
-                    isYearActive
-                      ? "bg-cyan text-void"
-                      : "bg-smolder text-chrome hover:bg-void"
-                  }`}
-                >
-                  {yr.label}
-                </button>
-              );
-            })}
-          </div>
         </Reveal>
 
         {/* Polaroid Cards Grid */}

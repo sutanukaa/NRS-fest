@@ -18,7 +18,7 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
             <FestLogoMark size={34} />
             <div>
               <span className="font-display text-sm font-black uppercase text-chrome">
-                ECSTACY CMS
+                ECSTASY CMS
               </span>
               <p className="text-[11px] font-bold text-ink-muted">
                 {session.email}

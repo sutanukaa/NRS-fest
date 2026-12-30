@@ -89,8 +89,9 @@ export function LineupSection({
   const prefersReducedMotion = useReducedMotion();
 
   const publishedEvents = events.filter((ev) => ev.status === "published");
-  const academicCount = publishedEvents.filter((ev) => ev.wing === "academic").length;
-  const culturalCount = publishedEvents.filter((ev) => ev.wing === "cultural").length;
+  const onStageCount = publishedEvents.filter((ev) => ev.wing === "on_stage").length;
+  const offStageCount = publishedEvents.filter((ev) => ev.wing === "off_stage").length;
+  const showsCount = publishedEvents.filter((ev) => ev.wing === "shows").length;
 
   const filteredEvents =
     activeFilter === "all"
@@ -127,13 +128,14 @@ export function LineupSection({
 
           <div
             role="tablist"
-            aria-label="Filter events by wing"
+            aria-label="Filter events by category"
             className="flex flex-wrap items-center gap-2.5"
           >
             {[
               { id: "all" as const, label: `ALL EVENTS (${publishedEvents.length})` },
-              { id: "academic" as const, label: `ACADEMIC (${academicCount})` },
-              { id: "cultural" as const, label: `CULTURAL (${culturalCount})` },
+              { id: "on_stage" as const, label: `ON STAGE (${onStageCount})` },
+              { id: "off_stage" as const, label: `OFF STAGE (${offStageCount})` },
+              { id: "shows" as const, label: `SHOWS (${showsCount})` },
             ].map((tab) => {
               const isActive = activeFilter === tab.id;
               return (
@@ -236,14 +238,14 @@ export function LineupSection({
                         },
                       },
                     }}
-                    className="relative h-44 overflow-hidden border-b-[3px] border-ink"
+                    className="relative h-64 overflow-hidden border-b-[3px] border-ink bg-void"
                   >
                     {ev.posterUrl ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img
                         src={ev.posterUrl}
                         alt={ev.title}
-                        className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+                        className="h-full w-full object-contain p-1 transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                       />
                     ) : (
                       <div
@@ -261,8 +263,10 @@ export function LineupSection({
                     <div className="pointer-events-none absolute inset-x-3.5 top-3.5 z-10 flex items-start justify-between">
                       <span
                         className={`rounded-full fest-border px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${
-                          ev.wing === "academic"
+                          ev.wing === "off_stage"
                             ? "bg-cyan text-void"
+                            : ev.wing === "shows"
+                            ? "bg-lime text-void"
                             : "bg-pink text-chrome"
                         }`}
                       >
@@ -359,8 +363,10 @@ export function LineupSection({
               <div className="flex flex-wrap items-center gap-2 pr-10">
                 <span
                   className={`rounded-full fest-border px-3 py-0.5 text-xs font-black uppercase ${
-                    selectedEvent.wing === "academic"
+                    selectedEvent.wing === "off_stage"
                       ? "bg-cyan text-void"
+                      : selectedEvent.wing === "shows"
+                      ? "bg-lime text-void"
                       : "bg-pink text-chrome"
                   }`}
                 >
@@ -381,12 +387,12 @@ export function LineupSection({
               </h3>
 
               {selectedEvent.posterUrl && (
-                <div className="mt-4 overflow-hidden rounded-2xl fest-border">
+                <div className="mt-4 overflow-hidden rounded-2xl fest-border bg-void">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={selectedEvent.posterUrl}
                     alt={selectedEvent.title}
-                    className="h-48 w-full object-cover"
+                    className="max-h-[65vh] w-full object-contain"
                   />
                 </div>
               )}

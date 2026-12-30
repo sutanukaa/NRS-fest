@@ -33,21 +33,30 @@ function formatEventDate(iso: string | null): string {
   });
 }
 
-function mapEventRowToPublic(row: EventRow, index: number): FestivalEvent {
-  const isAcademic = row.category === "academic";
-  const academicThemes: FestivalEvent["artworkTheme"][] = ["cyan", "lime", "violet", "orange"];
-  const culturalThemes: FestivalEvent["artworkTheme"][] = ["pink", "cyan", "lime", "orange"];
+function mapEventCategory(cat: EventRow["category"]): {
+  wing: FestivalEvent["wing"];
+  wingLabel: string;
+} {
+  if (cat === "off_stage" || cat === "academic") {
+    return { wing: "off_stage", wingLabel: "OFF STAGE" };
+  }
+  if (cat === "shows") {
+    return { wing: "shows", wingLabel: "SHOWS" };
+  }
+  return { wing: "on_stage", wingLabel: "ON STAGE" };
+}
 
-  const artworkTheme = isAcademic
-    ? academicThemes[index % academicThemes.length]
-    : culturalThemes[index % culturalThemes.length];
+function mapEventRowToPublic(row: EventRow, index: number): FestivalEvent {
+  const { wing, wingLabel } = mapEventCategory(row.category);
+  const themes: FestivalEvent["artworkTheme"][] = ["pink", "cyan", "lime", "orange", "violet"];
+  const ctas: FestivalEvent["ctaColor"][] = ["pink", "cyan", "lime", "orange"];
 
   return {
     id: row.id,
     slug: row.slug,
     title: row.title,
-    wing: row.category,
-    wingLabel: isAcademic ? "ACADEMIC" : "CULTURAL",
+    wing,
+    wingLabel,
     dateTime: formatEventDate(row.event_date),
     venue: row.venue || "Venue TBA",
     shortDescription:
@@ -55,11 +64,11 @@ function mapEventRowToPublic(row: EventRow, index: number): FestivalEvent {
         ? `${row.description.slice(0, 137)}...`
         : row.description || "Details coming soon.",
     fullDescription: row.description || "Full event details will be announced soon.",
-    teamSize: isAcademic ? "Academic Track" : "Cultural Track",
+    teamSize: wingLabel,
     rules: [],
-    ctaColor: isAcademic ? (index % 2 === 0 ? "cyan" : "lime") : index % 2 === 0 ? "pink" : "orange",
-    iconName: isAcademic ? "brain" : "music",
-    artworkTheme,
+    ctaColor: ctas[index % ctas.length],
+    iconName: wing === "off_stage" ? "brain" : wing === "shows" ? "star" : "music",
+    artworkTheme: themes[index % themes.length],
     posterUrl: row.poster_url,
     registrationUrl: row.registration_url,
     status: "published",
@@ -141,16 +150,23 @@ export async function getPublicFestivalData(): Promise<PublicFestivalResult> {
     const tapeColors: ScrapbookEntry["tapeColor"][] = ["cyan", "pink", "lime", "orange"];
     const artworkThemes: ScrapbookEntry["artworkTheme"][] = ["cyan", "ink", "orange", "pink", "lime"];
 
+    const filteredDbScrapbook =
+      !scrapbookError && dbScrapbook
+        ? dbScrapbook.filter(
+            (row) => row.category !== "ACADEMIA" && row.year_group === "2026"
+          )
+        : [];
+
     const scrapbookSection =
-      !scrapbookError && dbScrapbook && dbScrapbook.length > 0
+      filteredDbScrapbook.length > 0
         ? {
             ...scrapbookBase,
-            editions: ["ACADEMIA", "CULTURAL"],
-            entries: dbScrapbook.map((row, idx): ScrapbookEntry => ({
+            editions: ["CULTURAL"],
+            entries: filteredDbScrapbook.map((row, idx): ScrapbookEntry => ({
               id: row.id,
-              edition: row.category,
-              yearGroup: row.year_group,
-              tag: `${row.category} • ${row.year_group === "older" ? "OLDER" : "2026"}`,
+              edition: "CULTURAL",
+              yearGroup: "2026",
+              tag: "ECSTASY 2K26",
               title: row.title,
               caption: row.caption,
               imageUrl: row.image_url,

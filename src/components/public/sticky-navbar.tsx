@@ -109,15 +109,35 @@ export function StickyNavbar({
           isScrolled ? "py-2.5" : "py-3"
         }`}
       >
-        {/* Brand Lockup */}
-        <a href="#top" className="group flex items-center gap-3">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/ecstacy-logo.jpg"
-            alt={`${brandName} ${editionBadge} — ${subtitle}`}
-            className="h-14 w-auto object-contain mix-blend-lighten transition-transform duration-200 group-hover:scale-105 group-active:scale-95 sm:h-16 md:h-20"
-          />
-        </a>
+        {/* Brand Lockup + College & Festival Committee Logos */}
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <a href="#top" className="group flex items-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/ecstacy-logo.jpg"
+              alt={`${brandName} ${editionBadge} — ${subtitle}`}
+              className="h-14 w-auto object-contain mix-blend-lighten transition-transform duration-200 group-hover:scale-105 group-active:scale-95 sm:h-16 md:h-20"
+            />
+          </a>
+
+          {/* College Logo & Festival Committee Logo Slots */}
+          <div className="hidden items-center gap-2 border-l-2 border-chrome/25 pl-3 sm:flex">
+            <div
+              title="NRSMCH College Logo (Placeholder)"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-chrome bg-smolder text-center font-display text-[9px] font-black leading-tight text-cyan"
+            >
+              NRSMCH
+            </div>
+            <div
+              title="NRSMC Festival Committee Logo (Placeholder)"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-chrome bg-smolder text-center font-display text-[9px] font-black leading-tight text-lime"
+            >
+              FEST
+              <br />
+              COM
+            </div>
+          </div>
+        </div>
 
         {/* Desktop Nav */}
         <nav aria-label="Primary Navigation" className="hidden items-center gap-1 lg:flex">

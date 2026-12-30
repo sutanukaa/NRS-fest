@@ -1,5 +1,5 @@
 export type AdminRole = "admin" | "super_admin";
-export type EventCategory = "academic" | "cultural";
+export type EventCategory = "on_stage" | "off_stage" | "shows" | "academic" | "cultural";
 export type EventStatus = "draft" | "published";
 
 export interface AdminUserRow {

@@ -26,9 +26,9 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "ECSTACY '26 — NRSMCH Kolkata",
+  title: "ECSTASY '26 — NRSMCH Kolkata",
   description:
-    "ECSTACY '26 — Nil Ratan Sircar Medical College & Hospital, Kolkata.",
+    "ECSTASY 2K26 — Echoes of Euphoria, Nil Ratan Sircar Medical College & Hospital, Kolkata.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

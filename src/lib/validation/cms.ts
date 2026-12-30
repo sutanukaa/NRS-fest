@@ -24,7 +24,7 @@ export const eventSchema = z.object({
       "Slug may only contain lowercase letters, numbers, and hyphens."
     ),
   description: z.string().trim().max(4000, "Description is too long."),
-  category: z.enum(["academic", "cultural"]),
+  category: z.enum(["on_stage", "off_stage", "shows", "academic", "cultural"]),
   event_date: z
     .string()
     .trim()

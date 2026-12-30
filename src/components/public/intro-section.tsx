@@ -151,8 +151,8 @@ export function IntroSection({ intro }: IntroSectionProps) {
               ? intro.stats
               : [
                   { value: 5, label: "Fest Days", bgClass: "bg-lime text-void" },
-                  { value: 2, label: "Festival Wings", bgClass: "bg-smolder text-chrome" },
-                  { value: 1000, suffix: "+", label: "Expected Crowd", bgClass: "bg-cyan text-void" },
+                  { value: 3, label: "Event Tracks", bgClass: "bg-smolder text-chrome" },
+                  { value: 4000, suffix: "+", label: "Footfall", bgClass: "bg-cyan text-void" },
                 ]
           ).map((stat, idx) => (
             <CountUpStat

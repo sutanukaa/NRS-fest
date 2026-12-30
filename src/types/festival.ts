@@ -1,11 +1,19 @@
 export type AccentColor = "lime" | "pink" | "cyan" | "orange" | "violet" | "white" | "ink";
 
-export type WingId = "academic" | "cultural";
+export type WingId = "on_stage" | "off_stage" | "shows";
 
 export interface NavItem {
   id: string;
   label: string;
   href: string;
+}
+
+export interface ArtistSlide {
+  id: string;
+  name: string;
+  role: string;
+  dayLabel: string;
+  posterUrl?: string;
 }
 
 export interface HeroContent {
@@ -23,6 +31,7 @@ export interface HeroContent {
   artworkHeadline: string;
   artworkActionLabel: string;
   artworkFloatingStat: string;
+  artistSlides?: ArtistSlide[];
 }
 
 export interface MarqueeItem {
@@ -178,6 +187,8 @@ export interface FestivalSiteData {
     description: string;
     contacts: ContactPerson[];
     venueAddress: string;
+    venuePins?: { id: string; name: string; label: string }[];
+    zineEmail?: string;
     formTitle: string;
     formSubtitle: string;
     formTopics: string[];
@@ -194,5 +205,6 @@ export interface FestivalSiteData {
     quickLinks: NavItem[];
     policies: { label: string; href: string }[];
     copyrightNote: string;
+    creditNote?: string;
   };
 }

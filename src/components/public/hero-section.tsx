@@ -1,8 +1,23 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { Calendar, Play, Sparkles, Ticket, Zap } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import {
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  Music2,
+  Play,
+  Sparkles,
+  Ticket,
+  Zap,
+} from "lucide-react";
 import type { HeroContent } from "@/types/festival";
 import { SparkleStar } from "@/components/ui/reveal";
 import { StickerBadge } from "@/components/ui/fest-primitives";
@@ -16,6 +31,30 @@ interface HeroSectionProps {
 export function HeroSection({ hero }: HeroSectionProps) {
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
+
+  const slides = hero.artistSlides && hero.artistSlides.length > 0
+    ? hero.artistSlides
+    : [
+        {
+          id: "art-default",
+          name: "Invited Artist Lineup",
+          role: "Posters Coming Soon",
+          dayLabel: "JAN 7–11 • NRSMCH",
+        },
+      ];
+
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
+
+  useEffect(() => {
+    if (prefersReducedMotion || isCarouselPaused || slides.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % slides.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [prefersReducedMotion, isCarouselPaused, slides.length]);
+
+  const currentSlide = slides[slideIdx % slides.length];
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -191,7 +230,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
           )}
         </div>
 
-        {/* Right Artwork Column with subtle scroll depth */}
+        {/* Right Column: Invited Artists Poster Carousel */}
         <motion.div
           style={prefersReducedMotion ? undefined : { y: artworkY }}
           className="relative lg:col-span-5"
@@ -201,8 +240,10 @@ export function HeroSection({ hero }: HeroSectionProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="relative mx-auto max-w-md"
+            onMouseEnter={() => setIsCarouselPaused(true)}
+            onMouseLeave={() => setIsCarouselPaused(false)}
           >
-            {/* Top Floating Lime Sticker */}
+            {/* Top Floating Yellow Sticker */}
             <motion.div
               animate={
                 prefersReducedMotion
@@ -215,71 +256,91 @@ export function HeroSection({ hero }: HeroSectionProps) {
               {hero.artworkSticker}
             </motion.div>
 
-            {/* Dark Artwork Card */}
-            <div className="relative overflow-hidden rounded-[26px] fest-border bg-smolder p-6 text-chrome fest-shadow-lg sm:p-7">
-              <div className="relative mx-auto flex h-64 items-center justify-center sm:h-72">
-                <svg
-                  viewBox="0 0 320 260"
-                  className="h-full w-full"
-                  aria-label="Festival stylized graphic artwork"
-                  role="img"
-                >
-                  <polygon points="160,130 20,20 110,10" fill="#2A1F3D" />
-                  <polygon points="160,130 140,5 210,15" fill="#252E1E" />
-                  <polygon points="160,130 250,20 310,95" fill="#172A35" />
-                  <polygon points="160,130 295,180 230,245" fill="#321F2B" />
-                  <polygon points="160,130 40,220 10,145" fill="#2C201B" />
+            {/* Invited Artists Carousel Card */}
+            <div className="relative overflow-hidden rounded-[26px] fest-border bg-smolder p-5 text-chrome fest-shadow-lg sm:p-6">
+              <div className="flex items-center justify-between gap-2 pb-3">
+                <span className="rounded-full border border-chrome/30 bg-void px-3 py-1 text-[10px] font-black uppercase tracking-widest text-cyan">
+                  INVITED ARTISTS
+                </span>
 
-                  <motion.g
-                    transform="translate(175, 48)"
-                    animate={prefersReducedMotion ? undefined : { rotate: 360 }}
-                    transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
-                    style={{ transformOrigin: "48px 48px" }}
-                  >
-                    <circle cx="48" cy="48" r="46" fill="#151520" stroke="#F5EBF0" strokeWidth="2.5" />
-                    <circle cx="48" cy="48" r="36" fill="none" stroke="#00E5FF" strokeWidth="1.5" strokeDasharray="6 4" />
-                    <circle cx="48" cy="48" r="24" fill="none" stroke="#FF1F7A" strokeWidth="1.5" />
-                    <circle cx="48" cy="48" r="14" fill="#D2FF00" stroke="#11111A" strokeWidth="2" />
-                    <circle cx="48" cy="48" r="4" fill="#11111A" />
-                  </motion.g>
-
-                  <g transform="translate(88, 22) rotate(-25)">
-                    <rect x="0" y="0" width="22" height="90" rx="4" fill="#FF6B00" stroke="#11111A" strokeWidth="2.5" />
-                    <rect x="-4" y="-14" width="30" height="22" rx="4" fill="#D2FF00" stroke="#11111A" strokeWidth="2.5" />
-                    <line x1="0" y1="25" x2="22" y2="25" stroke="#11111A" strokeWidth="2" />
-                    <line x1="0" y1="45" x2="22" y2="45" stroke="#11111A" strokeWidth="2" />
-                    <line x1="0" y1="65" x2="22" y2="65" stroke="#11111A" strokeWidth="2" />
-                  </g>
-
-                  <motion.g
-                    animate={prefersReducedMotion ? undefined : { scale: [1, 1.04, 1] }}
-                    transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-                    style={{ transformOrigin: "160px 155px" }}
-                  >
-                    <path
-                      d="M160 218C160 218 102 182 102 135C102 113 119 98 138 98C150 98 157 104 160 111C163 104 170 98 182 98C201 98 218 113 218 135C218 182 160 218 160 218Z"
-                      fill="#FF1F7A"
-                      stroke="#11111A"
-                      strokeWidth="3.5"
-                    />
-                    <path
-                      d="M110 152H134L144 134L156 172L168 124L178 152H208"
-                      stroke="#D2FF00"
-                      strokeWidth="4"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <rect x="150" y="82" width="20" height="16" rx="5" fill="#00E5FF" stroke="#11111A" strokeWidth="2.5" />
-                  </motion.g>
-
-                  <path
-                    d="M255 152L260 164L273 166L263 175L266 188L255 181L244 188L247 175L237 166L250 164L255 152Z"
-                    fill="#D2FF00"
-                    stroke="#11111A"
-                    strokeWidth="2.5"
-                  />
-                </svg>
+                {slides.length > 1 && (
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSlideIdx((prev) => (prev - 1 + slides.length) % slides.length)
+                      }
+                      aria-label="Previous artist poster"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 border-chrome bg-void text-chrome hover:bg-lime hover:text-void"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSlideIdx((prev) => (prev + 1) % slides.length)}
+                      aria-label="Next artist poster"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 border-chrome bg-void text-chrome hover:bg-lime hover:text-void"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                )}
               </div>
+
+              {/* Slide Stage */}
+              <div className="relative h-64 overflow-hidden rounded-2xl fest-border bg-void sm:h-72">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentSlide.id}
+                    initial={prefersReducedMotion ? false : { opacity: 0, x: 18 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: -18 }}
+                    transition={{ duration: 0.25 }}
+                    className="flex h-full w-full flex-col items-center justify-center p-5 text-center"
+                  >
+                    {currentSlide.posterUrl ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={currentSlide.posterUrl}
+                        alt={currentSlide.name}
+                        className="h-full w-full object-contain"
+                      />
+                    ) : (
+                      <>
+                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl fest-border bg-pink text-chrome fest-shadow-sm">
+                          <Music2 className="h-8 w-8" aria-hidden="true" />
+                        </div>
+                        <span className="mt-4 rounded-full bg-lime px-3 py-0.5 text-[10px] font-black uppercase tracking-wider text-void">
+                          {currentSlide.dayLabel}
+                        </span>
+                        <h2 className="mt-3 font-display text-xl font-black uppercase text-chrome">
+                          {currentSlide.name}
+                        </h2>
+                        <p className="mt-1 text-xs font-medium text-ink-muted">
+                          {currentSlide.role}
+                        </p>
+                      </>
+                    )}
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Carousel Dots */}
+              {slides.length > 1 && (
+                <div className="mt-3 flex items-center justify-center gap-2">
+                  {slides.map((s, idx) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => setSlideIdx(idx)}
+                      aria-label={`Show ${s.name}`}
+                      className={`h-2.5 rounded-full transition-all ${
+                        idx === slideIdx ? "w-6 bg-lime" : "w-2.5 bg-chrome/35"
+                      }`}
+                    />
+                  ))}
+                </div>
+              )}
 
               <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/15 pt-4">
                 <div>

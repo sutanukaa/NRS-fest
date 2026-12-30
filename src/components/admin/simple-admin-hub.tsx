@@ -61,7 +61,9 @@ export function SimpleAdminHub({
   // Edit Event state
   const [editTitle, setEditTitle] = useState("");
   const [editSlug, setEditSlug] = useState("");
-  const [editCategory, setEditCategory] = useState<"academic" | "cultural">("cultural");
+  const [editCategory, setEditCategory] = useState<
+    "on_stage" | "off_stage" | "shows" | "academic" | "cultural"
+  >("on_stage");
   const [editDate, setEditDate] = useState("");
   const [editVenue, setEditVenue] = useState("");
   const [editPosterUrl, setEditPosterUrl] = useState("");
@@ -610,11 +612,12 @@ export function SimpleAdminHub({
                   <select
                     id="ce-cat"
                     name="category"
-                    defaultValue="cultural"
+                    defaultValue="on_stage"
                     className="mt-1.5 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm font-bold text-chrome"
                   >
-                    <option value="academic">Academic</option>
-                    <option value="cultural">Cultural</option>
+                    <option value="on_stage">On Stage</option>
+                    <option value="off_stage">Off Stage</option>
+                    <option value="shows">Shows</option>
                   </select>
                 </div>
 
@@ -823,12 +826,15 @@ export function SimpleAdminHub({
                     name="category"
                     value={editCategory}
                     onChange={(e) =>
-                      setEditCategory(e.target.value as "academic" | "cultural")
+                      setEditCategory(
+                        e.target.value as "on_stage" | "off_stage" | "shows"
+                      )
                     }
                     className="mt-1.5 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm font-bold text-chrome"
                   >
-                    <option value="academic">Academic</option>
-                    <option value="cultural">Cultural</option>
+                    <option value="on_stage">On Stage</option>
+                    <option value="off_stage">Off Stage</option>
+                    <option value="shows">Shows</option>
                   </select>
                 </div>
 

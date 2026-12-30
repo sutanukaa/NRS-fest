@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -24,9 +24,9 @@ export function EventForm({ event, mediaAssets }: EventFormProps) {
   const [slug, setSlug] = useState(event?.slug ?? "");
   const [slugTouched, setSlugTouched] = useState(Boolean(event));
   const [description, setDescription] = useState(event?.description ?? "");
-  const [category, setCategory] = useState<"academic" | "cultural">(
-    event?.category ?? "academic"
-  );
+  const [category, setCategory] = useState<
+    "on_stage" | "off_stage" | "shows" | "academic" | "cultural"
+  >(event?.category ?? "on_stage");
   const [eventDate, setEventDate] = useState(
     event?.event_date ? event.event_date.slice(0, 16) : ""
   );
@@ -157,11 +157,14 @@ export function EventForm({ event, mediaAssets }: EventFormProps) {
             id="ev-category"
             name="category"
             value={category}
-            onChange={(e) => setCategory(e.target.value as "academic" | "cultural")}
+            onChange={(e) =>
+              setCategory(e.target.value as "on_stage" | "off_stage" | "shows")
+            }
             className="mt-1.5 w-full rounded-xl fest-border bg-paper px-3.5 py-2.5 text-sm font-bold text-ink"
           >
-            <option value="academic">Academic</option>
-            <option value="cultural">Cultural</option>
+            <option value="on_stage">On Stage</option>
+            <option value="off_stage">Off Stage</option>
+            <option value="shows">Shows</option>
           </select>
         </div>
 

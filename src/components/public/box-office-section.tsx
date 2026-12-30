@@ -53,9 +53,11 @@ export function BoxOfficeSection({
             </span>
           </h2>
 
-          <p className="mt-4 text-sm font-medium leading-relaxed text-white/80 sm:text-base">
-            {subtitle}
-          </p>
+          {subtitle && (
+            <p className="mt-4 text-sm font-medium leading-relaxed text-white/80 sm:text-base">
+              {subtitle}
+            </p>
+          )}
 
           <div className="mt-4 inline-flex items-center gap-2 rounded-full border-2 border-lime/60 bg-smolder px-4 py-1.5 text-xs font-bold text-lime">
             <Info className="h-4 w-4 shrink-0" aria-hidden="true" />

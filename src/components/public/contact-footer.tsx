@@ -33,17 +33,42 @@ export function ContactFooter({
 }: ContactFooterProps) {
   const [isSending, setIsSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [zwName, setZwName] = useState("");
+  const [zwEmail, setZwEmail] = useState("");
+  const [zwTopic, setZwTopic] = useState(contactSection.formTopics[0] ?? "General");
+  const [zwCollege, setZwCollege] = useState("");
+  const [zwMessage, setZwMessage] = useState("");
   const prefersReducedMotion = useReducedMotion();
+
+  const targetEmail = contactSection.zineEmail || "anamitraforwork@gmail.com";
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (isSending) return;
     setIsSending(true);
     setSubmitted(false);
+
+    const subject = `[ECSTASY 2K26 Zine Wall] ${zwTopic} — ${zwName || "Visitor"}`;
+    const body = [
+      `Name: ${zwName}`,
+      `Email/Contact: ${zwEmail}`,
+      `Topic: ${zwTopic}`,
+      `College & Batch: ${zwCollege || "N/A"}`,
+      "",
+      "Message:",
+      zwMessage,
+    ].join("\n");
+
+    const mailtoUrl = `mailto:${encodeURIComponent(
+      targetEmail
+    )}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailtoUrl;
+
     setTimeout(() => {
       setIsSending(false);
       setSubmitted(true);
-    }, 400);
+    }, 350);
   };
 
   return (
@@ -129,6 +154,22 @@ export function ContactFooter({
                     referrerPolicy="no-referrer-when-downgrade"
                     className="h-44 w-full border-0"
                   />
+                  {contactSection.venuePins && contactSection.venuePins.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-2 border-t-2 border-chrome/25 bg-void px-3.5 py-2.5">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-ink-muted">
+                        Campus Venues:
+                      </span>
+                      {contactSection.venuePins.map((pin) => (
+                        <span
+                          key={pin.id}
+                          title={pin.label}
+                          className="rounded-full border border-chrome bg-smolder px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-cyan"
+                        >
+                          {pin.name}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
             </Reveal>
@@ -161,6 +202,8 @@ export function ContactFooter({
                       id="zw-name"
                       type="text"
                       required
+                      value={zwName}
+                      onChange={(e) => setZwName(e.target.value)}
                       placeholder="Your name"
                       className="mt-1 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm font-medium text-chrome placeholder:text-ink-muted focus:bg-void"
                     />
@@ -173,6 +216,8 @@ export function ContactFooter({
                       id="zw-email"
                       type="email"
                       required
+                      value={zwEmail}
+                      onChange={(e) => setZwEmail(e.target.value)}
                       placeholder="you@example.com"
                       className="mt-1 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm font-medium text-chrome placeholder:text-ink-muted focus:bg-void"
                     />
@@ -186,6 +231,8 @@ export function ContactFooter({
                     </label>
                     <select
                       id="zw-topic"
+                      value={zwTopic}
+                      onChange={(e) => setZwTopic(e.target.value)}
                       className="mt-1 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm font-bold text-chrome focus:bg-void"
                     >
                       {contactSection.formTopics.map((topic) => (
@@ -200,6 +247,8 @@ export function ContactFooter({
                     <input
                       id="zw-college"
                       type="text"
+                      value={zwCollege}
+                      onChange={(e) => setZwCollege(e.target.value)}
                       placeholder="e.g. NRSMCH • 2026"
                       className="mt-1 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm font-medium text-chrome placeholder:text-ink-muted focus:bg-void"
                     />
@@ -214,6 +263,8 @@ export function ContactFooter({
                     id="zw-message"
                     required
                     rows={4}
+                    value={zwMessage}
+                    onChange={(e) => setZwMessage(e.target.value)}
                     placeholder="Ask us anything about the fest..."
                     className="mt-1 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm font-medium text-chrome placeholder:text-ink-muted focus:bg-void"
                   />
@@ -252,7 +303,7 @@ export function ContactFooter({
                     >
                       <CheckCircle2 className="h-4 w-4 shrink-0 text-void" aria-hidden="true" />
                       <span>
-                        Message recorded locally!
+                        Prepared for {targetEmail} — notes are collected privately via email and are not shown publicly on the website.
                       </span>
                     </motion.p>
                   )}
@@ -363,8 +414,11 @@ export function ContactFooter({
             </motion.div>
           </div>
 
-          <div className="mt-10 border-t border-white/15 pt-6 text-center text-xs font-medium text-white/60 sm:text-left">
-            {footer.copyrightNote}
+          <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/15 pt-6 text-center text-xs font-medium text-white/60 sm:flex-row sm:text-left">
+            <span>{footer.copyrightNote}</span>
+            {footer.creditNote && (
+              <span className="font-bold text-lime">{footer.creditNote}</span>
+            )}
           </div>
         </div>
       </footer>
