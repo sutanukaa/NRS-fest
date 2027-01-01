@@ -120,22 +120,20 @@ export function StickyNavbar({
             />
           </a>
 
-          {/* College Logo & Festival Committee Logo Slots */}
-          <div className="hidden items-center gap-2 border-l-2 border-chrome/25 pl-3 sm:flex">
-            <div
-              title="NRSMCH College Logo (Placeholder)"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-chrome bg-smolder text-center font-display text-[9px] font-black leading-tight text-cyan"
-            >
-              NRSMCH
-            </div>
-            <div
-              title="NRSMC Festival Committee Logo (Placeholder)"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-chrome bg-smolder text-center font-display text-[9px] font-black leading-tight text-lime"
-            >
-              FEST
-              <br />
-              COM
-            </div>
+          {/* College Logo & Festival Committee Logo */}
+          <div className="hidden items-center gap-2.5 border-l-2 border-chrome/25 pl-3 sm:flex">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/nrsmch-logo.jpg"
+              alt="Nil Ratan Sircar Medical College Logo"
+              className="h-11 w-auto object-contain mix-blend-lighten sm:h-12"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/fest-committee-logo.png"
+              alt="NRSMC Festival Committee Logo"
+              className="h-11 w-11 rounded-full bg-white/95 object-contain p-0.5 sm:h-12 sm:w-12"
+            />
           </div>
         </div>
 

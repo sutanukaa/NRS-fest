@@ -326,12 +326,26 @@ export function ContactFooter({
               className="md:col-span-5"
             >
               <div className="flex flex-col items-start gap-2">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/ecstacy-logo.jpg"
-                  alt={`${brand.name} ${brand.editionBadge}`}
-                  className="h-20 w-auto object-contain mix-blend-lighten sm:h-24"
-                />
+                <div className="flex flex-wrap items-center gap-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/ecstacy-logo.jpg"
+                    alt={`${brand.name} ${brand.editionBadge}`}
+                    className="h-20 w-auto object-contain mix-blend-lighten sm:h-24"
+                  />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/nrsmch-logo.jpg"
+                    alt="Nil Ratan Sircar Medical College Logo"
+                    className="h-14 w-auto object-contain mix-blend-lighten sm:h-16"
+                  />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/fest-committee-logo.png"
+                    alt="NRSMC Festival Committee Logo"
+                    className="h-14 w-14 rounded-full bg-white/95 object-contain p-0.5 sm:h-16 sm:w-16"
+                  />
+                </div>
                 <p className="text-xs font-bold text-lime">{brand.demoNotice}</p>
               </div>
               <p className="mt-4 max-w-sm text-xs font-medium leading-relaxed text-white/75">
