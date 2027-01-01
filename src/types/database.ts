@@ -64,3 +64,16 @@ export interface ScrapbookEntryRow {
   status: EventStatus;
   created_at: string;
 }
+
+export interface ArtistCarouselRow {
+  id: string;
+  name: string;
+  role: string;
+  day_label: string;
+  poster_url: string;
+  storage_path: string | null;
+  display_order: number;
+  status: EventStatus;
+  created_at: string;
+  updated_at: string;
+}

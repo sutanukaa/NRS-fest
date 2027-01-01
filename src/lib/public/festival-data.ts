@@ -1,7 +1,12 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { createSupabasePublicClient } from "@/lib/supabase/public";
 import { FESTIVAL_MOCK_DATA } from "@/data/festival-mock";
-import type { EventRow, FestivalContentRow, ScrapbookEntryRow } from "@/types/database";
+import type {
+  ArtistCarouselRow,
+  EventRow,
+  FestivalContentRow,
+  ScrapbookEntryRow,
+} from "@/types/database";
 import type { FestivalEvent, FestivalSiteData, ScrapbookEntry } from "@/types/festival";
 
 export type DataSourceStatus = "live" | "empty" | "error";
@@ -93,6 +98,7 @@ export async function getPublicFestivalData(): Promise<PublicFestivalResult> {
       { data: dbEvents, error: eventsError },
       { data: dbContent, error: contentError },
       { data: dbScrapbook, error: scrapbookError },
+      { data: dbCarousel, error: carouselError },
     ] = await Promise.all([
       supabase
         .from("events")
@@ -111,6 +117,13 @@ export async function getPublicFestivalData(): Promise<PublicFestivalResult> {
         .eq("status", "published")
         .order("created_at", { ascending: false })
         .returns<ScrapbookEntryRow[]>(),
+      supabase
+        .from("artist_carousel")
+        .select("*")
+        .eq("status", "published")
+        .order("display_order", { ascending: true })
+        .order("created_at", { ascending: true })
+        .returns<ArtistCarouselRow[]>(),
     ]);
 
     const contentMap = new Map<string, Record<string, unknown>>();
@@ -136,7 +149,20 @@ export async function getPublicFestivalData(): Promise<PublicFestivalResult> {
       brandRaw?.boxOfficeCta
     );
 
-    const hero = mergeSection(FESTIVAL_MOCK_DATA.hero, contentMap.get("hero"));
+    const heroBase = mergeSection(FESTIVAL_MOCK_DATA.hero, contentMap.get("hero"));
+    const hero =
+      !carouselError && dbCarousel && dbCarousel.length > 0
+        ? {
+            ...heroBase,
+            artistSlides: dbCarousel.map((row) => ({
+              id: row.id,
+              name: row.name,
+              role: row.role,
+              dayLabel: row.day_label,
+              posterUrl: row.poster_url,
+            })),
+          }
+        : heroBase;
     const intro = mergeSection(FESTIVAL_MOCK_DATA.intro, contentMap.get("intro"));
     const wingsSection = mergeSection(
       FESTIVAL_MOCK_DATA.wingsSection,

@@ -9,12 +9,14 @@ import {
   Edit3,
   Image as ImageIcon,
   Loader2,
+  Music2,
   Plus,
   Save,
   Trash2,
   Upload,
 } from "lucide-react";
 import type {
+  ArtistCarouselRow,
   EventRow,
   ScrapbookEntryRow,
   ScrapbookYearGroup,
@@ -25,9 +27,12 @@ import {
   slugifyTitle,
 } from "@/lib/validation/cms";
 import {
+  createCarouselSlideAction,
   createEventAction,
+  deleteCarouselSlideAction,
   deleteEventAction,
   deleteScrapbookEntryAction,
+  updateCarouselSlideAction,
   updateEventAction,
   uploadToScrapbookAction,
 } from "@/app/admin/actions";
@@ -35,15 +40,17 @@ import {
 interface SimpleAdminHubProps {
   events: EventRow[];
   scrapbookEntries: ScrapbookEntryRow[];
+  carouselSlides: ArtistCarouselRow[];
 }
 
-type TopSection = "home" | "scrapbook" | "events";
+type TopSection = "home" | "scrapbook" | "events" | "carousel";
 type ScrapbookAction = "upload" | "delete";
 type EventsAction = "create" | "edit";
 
 export function SimpleAdminHub({
   events,
   scrapbookEntries,
+  carouselSlides,
 }: SimpleAdminHubProps) {
   const router = useRouter();
   const [section, setSection] = useState<TopSection>("home");
@@ -52,6 +59,9 @@ export function SimpleAdminHub({
 
   const [evAction, setEvAction] = useState<EventsAction>("create");
   const [editingEvent, setEditingEvent] = useState<EventRow | null>(null);
+
+  const [carAction, setCarAction] = useState<EventsAction>("create");
+  const [editingSlide, setEditingSlide] = useState<ArtistCarouselRow | null>(null);
 
   // Create Event state
   const [newTitle, setNewTitle] = useState("");
@@ -70,6 +80,14 @@ export function SimpleAdminHub({
   const [editRegUrl, setEditRegUrl] = useState("");
   const [editStatus, setEditStatus] = useState<"draft" | "published">("published");
   const [editDesc, setEditDesc] = useState("");
+
+  // Edit Carousel Slide state
+  const [slideName, setSlideName] = useState("");
+  const [slideRole, setSlideRole] = useState("");
+  const [slideDayLabel, setSlideDayLabel] = useState("");
+  const [slidePosterUrl, setSlidePosterUrl] = useState("");
+  const [slideOrder, setSlideOrder] = useState("0");
+  const [slideStatus, setSlideStatus] = useState<"draft" | "published">("published");
 
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -108,6 +126,95 @@ export function SimpleAdminHub({
     setEditRegUrl(ev.registration_url ?? "");
     setEditStatus(ev.status);
     setEditDesc(ev.description ?? "");
+  };
+
+  const startEditingSlide = (slide: ArtistCarouselRow) => {
+    clearFeedback();
+    setEditingSlide(slide);
+    setSlideName(slide.name);
+    setSlideRole(slide.role ?? "");
+    setSlideDayLabel(slide.day_label ?? "");
+    setSlidePosterUrl(slide.poster_url);
+    setSlideOrder(String(slide.display_order ?? 0));
+    setSlideStatus(slide.status);
+  };
+
+  const handleCreateSlide = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    clearFeedback();
+
+    const form = e.currentTarget;
+    const fileInput = form.elements.namedItem("poster_file") as HTMLInputElement | null;
+    const posterFile = fileInput?.files?.[0];
+    const urlInput = form.elements.namedItem("poster_url") as HTMLInputElement | null;
+    if ((!posterFile || posterFile.size === 0) && !urlInput?.value.trim()) {
+      setError("Please upload a poster image or provide a poster URL.");
+      return;
+    }
+    const fileErr = validateFile(posterFile);
+    if (fileErr) {
+      setError(fileErr);
+      return;
+    }
+
+    const formData = new FormData(form);
+    startTransition(async () => {
+      const res = await createCarouselSlideAction(formData);
+      if (!res.ok) {
+        setError(res.error ?? "Failed to add carousel slide.");
+        return;
+      }
+      form.reset();
+      setSuccess("Artist added to Hero Carousel!");
+      router.refresh();
+    });
+  };
+
+  const handleUpdateSlide = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!editingSlide) return;
+    clearFeedback();
+
+    const form = e.currentTarget;
+    const fileInput = form.elements.namedItem("poster_file") as HTMLInputElement | null;
+    const fileErr = validateFile(fileInput?.files?.[0]);
+    if (fileErr) {
+      setError(fileErr);
+      return;
+    }
+
+    const formData = new FormData(form);
+    startTransition(async () => {
+      const res = await updateCarouselSlideAction(editingSlide.id, formData);
+      if (!res.ok) {
+        setError(res.error ?? "Failed to update carousel slide.");
+        return;
+      }
+      setSuccess("Carousel slide updated!");
+      router.refresh();
+    });
+  };
+
+  const handleDeleteSlide = () => {
+    if (!editingSlide) return;
+    if (!window.confirm(`Delete "${editingSlide.name}" from Carousel?`)) return;
+    clearFeedback();
+    setBusyId(editingSlide.id);
+
+    startTransition(async () => {
+      const res = await deleteCarouselSlideAction(
+        editingSlide.id,
+        editingSlide.storage_path
+      );
+      setBusyId(null);
+      if (!res.ok) {
+        setError(res.error ?? "Failed to delete carousel slide.");
+        return;
+      }
+      setEditingSlide(null);
+      setSuccess("Carousel slide deleted.");
+      router.refresh();
+    });
   };
 
   const handleScrapbookUpload = (e: React.FormEvent<HTMLFormElement>) => {
@@ -229,9 +336,9 @@ export function SimpleAdminHub({
 
   return (
     <div className="space-y-8">
-      {/* Home: Two Simple Cards */}
+      {/* Home: Three Simple Cards (Scrapbook, Events, Carousel) */}
       {section === "home" && (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
           <button
             type="button"
             onClick={() => {
@@ -270,6 +377,27 @@ export function SimpleAdminHub({
               </h1>
               <p className="mt-1.5 text-sm font-bold opacity-85">
                 Create new events or edit &amp; delete existing ones.
+              </p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              clearFeedback();
+              setSection("carousel");
+            }}
+            className="flex flex-col items-start justify-between rounded-[24px] fest-border bg-pink p-8 text-left text-chrome fest-shadow transition-transform hover:-translate-y-1"
+          >
+            <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl fest-border bg-void text-pink">
+              <Music2 className="h-7 w-7" aria-hidden="true" />
+            </div>
+            <div className="mt-6">
+              <h1 className="font-display text-2xl font-black uppercase">
+                Carousel
+              </h1>
+              <p className="mt-1.5 text-sm font-bold opacity-90">
+                Add, edit, or delete invited artist posters in the Hero carousel.
               </p>
             </div>
           </button>
@@ -942,6 +1070,405 @@ export function SimpleAdminHub({
                     <Trash2 className="h-4 w-4" />
                   )}
                   <span>Delete Event</span>
+                </button>
+
+                <button
+                  type="submit"
+                  disabled={isPending}
+                  className="inline-flex items-center gap-2 rounded-xl fest-border bg-lime px-5 py-2.5 font-display text-xs font-extrabold uppercase text-void fest-shadow-sm disabled:opacity-70"
+                >
+                  {isPending && !busyId ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Save className="h-4 w-4" />
+                  )}
+                  <span>Save Changes</span>
+                </button>
+              </div>
+            </form>
+          )}
+        </div>
+      )}
+
+      {/* Carousel View (Create / Edit with Delete inside Edit) */}
+      {section === "carousel" && (
+        <div className="space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <button
+              type="button"
+              onClick={() => {
+                clearFeedback();
+                setEditingSlide(null);
+                setSection("home");
+              }}
+              className="inline-flex items-center gap-2 rounded-xl fest-border bg-smolder px-4 py-2 text-xs font-extrabold uppercase text-chrome hover:bg-void"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <span>Back</span>
+            </button>
+
+            <h1 className="font-display text-2xl font-black uppercase text-pink">
+              Artist Carousel
+            </h1>
+          </div>
+
+          {/* Create / Edit Toggle */}
+          <div className="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                clearFeedback();
+                setEditingSlide(null);
+                setCarAction("create");
+              }}
+              className={`inline-flex items-center justify-center gap-2 rounded-xl fest-border py-3 font-display text-xs font-extrabold uppercase ${
+                carAction === "create"
+                  ? "bg-pink text-chrome fest-shadow-sm"
+                  : "bg-smolder text-chrome"
+              }`}
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              <span>Add Slide</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                clearFeedback();
+                setEditingSlide(null);
+                setCarAction("edit");
+              }}
+              className={`inline-flex items-center justify-center gap-2 rounded-xl fest-border py-3 font-display text-xs font-extrabold uppercase ${
+                carAction === "edit"
+                  ? "bg-cyan text-void fest-shadow-sm"
+                  : "bg-smolder text-chrome"
+              }`}
+            >
+              <Edit3 className="h-4 w-4" aria-hidden="true" />
+              <span>Edit ({carouselSlides.length})</span>
+            </button>
+          </div>
+
+          {/* Carousel -> Create */}
+          {carAction === "create" && (
+            <form
+              onSubmit={handleCreateSlide}
+              className="space-y-4 rounded-2xl fest-border bg-smolder p-6 fest-shadow"
+            >
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="cc-name" className="block text-xs font-extrabold uppercase">
+                    Artist / Slide Name *
+                  </label>
+                  <input
+                    id="cc-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="e.g. Fossils / Guest Artist"
+                    className="mt-1.5 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm text-chrome"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="cc-day" className="block text-xs font-extrabold uppercase">
+                    Day / Badge Label
+                  </label>
+                  <input
+                    id="cc-day"
+                    name="day_label"
+                    type="text"
+                    placeholder="e.g. DAY 5 • SHOWS"
+                    className="mt-1.5 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm text-chrome"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div>
+                  <label htmlFor="cc-role" className="block text-xs font-extrabold uppercase">
+                    Subtitle / Role
+                  </label>
+                  <input
+                    id="cc-role"
+                    name="role"
+                    type="text"
+                    placeholder="e.g. Headline Live Performance"
+                    className="mt-1.5 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm text-chrome"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="cc-order" className="block text-xs font-extrabold uppercase">
+                    Display Order
+                  </label>
+                  <input
+                    id="cc-order"
+                    name="display_order"
+                    type="number"
+                    min={0}
+                    defaultValue={0}
+                    className="mt-1.5 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm text-chrome"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="cc-status" className="block text-xs font-extrabold uppercase">
+                    Status *
+                  </label>
+                  <select
+                    id="cc-status"
+                    name="status"
+                    defaultValue="published"
+                    className="mt-1.5 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm font-bold text-chrome"
+                  >
+                    <option value="published">Published</option>
+                    <option value="draft">Draft</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="cc-file" className="block text-xs font-extrabold uppercase">
+                    Poster Image * (Max 5 MB)
+                  </label>
+                  <input
+                    id="cc-file"
+                    name="poster_file"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    className="mt-1.5 block w-full rounded-xl fest-border bg-void px-3 py-2 text-xs text-chrome"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="cc-url" className="block text-xs font-extrabold uppercase">
+                    Or Poster URL
+                  </label>
+                  <input
+                    id="cc-url"
+                    name="poster_url"
+                    type="text"
+                    placeholder="https://... (if not uploading a file)"
+                    className="mt-1.5 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm text-chrome"
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-end">
+                <button
+                  type="submit"
+                  disabled={isPending}
+                  className="inline-flex items-center gap-2 rounded-xl fest-border bg-pink px-5 py-2.5 font-display text-xs font-extrabold uppercase text-chrome fest-shadow-sm disabled:opacity-70"
+                >
+                  {isPending ? (
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <Plus className="h-4 w-4" aria-hidden="true" />
+                  )}
+                  <span>Add to Carousel</span>
+                </button>
+              </div>
+            </form>
+          )}
+
+          {/* Carousel -> Edit List */}
+          {carAction === "edit" && !editingSlide && (
+            <div className="space-y-3">
+              {carouselSlides.length === 0 ? (
+                <div className="rounded-2xl fest-border bg-smolder p-8 text-center text-sm text-ink-muted">
+                  No carousel slides added yet. Switch to <strong>Add Slide</strong> to upload one.
+                </div>
+              ) : (
+                carouselSlides.map((slide) => (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    onClick={() => startEditingSlide(slide)}
+                    className="flex w-full items-center justify-between gap-4 rounded-2xl fest-border bg-smolder p-4 text-left transition-colors hover:bg-void"
+                  >
+                    <div className="flex items-center gap-3">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={slide.poster_url}
+                        alt={slide.name}
+                        className="h-12 w-12 rounded-xl border border-chrome object-cover"
+                      />
+                      <div>
+                        <p className="font-display text-sm font-black text-chrome">
+                          {slide.name}
+                        </p>
+                        <p className="mt-0.5 text-xs text-ink-muted">
+                          Order #{slide.display_order} • {slide.day_label || "No day label"}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`rounded-full border border-chrome px-2.5 py-0.5 text-[10px] font-black uppercase ${
+                          slide.status === "published"
+                            ? "bg-lime text-void"
+                            : "bg-void text-ink-muted"
+                        }`}
+                      >
+                        {slide.status}
+                      </span>
+                      <span className="rounded-lg border border-chrome bg-cyan px-2.5 py-1 text-xs font-extrabold text-void">
+                        Edit
+                      </span>
+                    </div>
+                  </button>
+                ))
+              )}
+            </div>
+          )}
+
+          {/* Carousel -> Edit Form with Delete */}
+          {carAction === "edit" && editingSlide && (
+            <form
+              onSubmit={handleUpdateSlide}
+              className="space-y-4 rounded-2xl fest-border bg-smolder p-6 fest-shadow"
+            >
+              <div className="flex items-center justify-between">
+                <h2 className="font-display text-lg font-black uppercase text-pink">
+                  Edit Slide: {editingSlide.name}
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => {
+                    clearFeedback();
+                    setEditingSlide(null);
+                  }}
+                  className="text-xs font-extrabold uppercase text-ink-muted hover:text-chrome"
+                >
+                  ← All Slides
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="ec-name" className="block text-xs font-extrabold uppercase">
+                    Artist / Slide Name *
+                  </label>
+                  <input
+                    id="ec-name"
+                    name="name"
+                    type="text"
+                    required
+                    value={slideName}
+                    onChange={(e) => setSlideName(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm text-chrome"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="ec-day" className="block text-xs font-extrabold uppercase">
+                    Day / Badge Label
+                  </label>
+                  <input
+                    id="ec-day"
+                    name="day_label"
+                    type="text"
+                    value={slideDayLabel}
+                    onChange={(e) => setSlideDayLabel(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm text-chrome"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div>
+                  <label htmlFor="ec-role" className="block text-xs font-extrabold uppercase">
+                    Subtitle / Role
+                  </label>
+                  <input
+                    id="ec-role"
+                    name="role"
+                    type="text"
+                    value={slideRole}
+                    onChange={(e) => setSlideRole(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm text-chrome"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="ec-order" className="block text-xs font-extrabold uppercase">
+                    Display Order
+                  </label>
+                  <input
+                    id="ec-order"
+                    name="display_order"
+                    type="number"
+                    min={0}
+                    value={slideOrder}
+                    onChange={(e) => setSlideOrder(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm text-chrome"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="ec-status" className="block text-xs font-extrabold uppercase">
+                    Status *
+                  </label>
+                  <select
+                    id="ec-status"
+                    name="status"
+                    value={slideStatus}
+                    onChange={(e) =>
+                      setSlideStatus(e.target.value as "draft" | "published")
+                    }
+                    className="mt-1.5 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm font-bold text-chrome"
+                  >
+                    <option value="published">Published</option>
+                    <option value="draft">Draft</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="ec-file" className="block text-xs font-extrabold uppercase">
+                    Replace Poster Image (Optional • Max 5 MB)
+                  </label>
+                  <input
+                    id="ec-file"
+                    name="poster_file"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    className="mt-1.5 block w-full rounded-xl fest-border bg-void px-3 py-2 text-xs text-chrome"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="ec-url" className="block text-xs font-extrabold uppercase">
+                    Poster URL *
+                  </label>
+                  <input
+                    id="ec-url"
+                    name="poster_url"
+                    type="text"
+                    required
+                    value={slidePosterUrl}
+                    onChange={(e) => setSlidePosterUrl(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl fest-border bg-void px-3.5 py-2.5 text-sm text-chrome"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-chrome/20 pt-4">
+                <button
+                  type="button"
+                  disabled={isPending}
+                  onClick={handleDeleteSlide}
+                  className="inline-flex items-center gap-2 rounded-xl fest-border bg-pink px-4 py-2.5 text-xs font-extrabold uppercase text-chrome disabled:opacity-60"
+                >
+                  {isPending && busyId === editingSlide.id ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Trash2 className="h-4 w-4" />
+                  )}
+                  <span>Delete Slide</span>
                 </button>
 
                 <button

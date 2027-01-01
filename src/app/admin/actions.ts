@@ -8,6 +8,7 @@ import {
   ALLOWED_IMAGE_MIME_TYPES,
   MAX_MEDIA_FILE_BYTES,
   adminInviteSchema,
+  artistCarouselSchema,
   eventSchema,
   sanitizeStorageFileName,
   scrapbookUploadSchema,
@@ -589,6 +590,164 @@ export async function removeAdminAction(targetId: string): Promise<ActionResult>
     return {
       ok: false,
       error: err instanceof Error ? err.message : "Failed to remove administrator.",
+    };
+  }
+}
+
+export async function createCarouselSlideAction(
+  formData: FormData
+): Promise<ActionResult<{ id: string }>> {
+  try {
+    const { supabase } = await assertAdmin();
+
+    let resolvedPosterUrl = (formData.get("poster_url") as string | null) ?? "";
+    let storagePath: string | null = null;
+
+    const posterFile = formData.get("poster_file");
+    if (posterFile instanceof File && posterFile.size > 0) {
+      const uploadResult = await uploadImageToFestivalStorage(supabase, posterFile);
+      if ("error" in uploadResult) {
+        return { ok: false, error: uploadResult.error };
+      }
+      resolvedPosterUrl = uploadResult.publicUrl;
+      storagePath = uploadResult.storagePath;
+    }
+
+    const parsed = artistCarouselSchema.safeParse({
+      name: formData.get("name"),
+      role: formData.get("role") ?? "",
+      day_label: formData.get("day_label") ?? "",
+      poster_url: resolvedPosterUrl,
+      display_order: formData.get("display_order") ?? 0,
+      status: formData.get("status") ?? "published",
+    });
+
+    if (!parsed.success) {
+      return {
+        ok: false,
+        error: parsed.error.issues[0]?.message ?? "Invalid carousel slide data.",
+      };
+    }
+
+    const { data, error } = await supabase
+      .from("artist_carousel")
+      .insert({
+        ...parsed.data,
+        storage_path: storagePath,
+      })
+      .select("id")
+      .single<{ id: string }>();
+
+    if (error) {
+      return { ok: false, error: error.message };
+    }
+
+    revalidatePath("/admin");
+    revalidatePath("/admin/media");
+    revalidateTag("festival-public", "max");
+    revalidatePath("/");
+    return { ok: true, data: { id: data.id } };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : "Failed to add carousel slide.",
+    };
+  }
+}
+
+export async function updateCarouselSlideAction(
+  id: string,
+  formData: FormData
+): Promise<ActionResult> {
+  try {
+    const { supabase } = await assertAdmin();
+
+    let resolvedPosterUrl = (formData.get("poster_url") as string | null) ?? "";
+    let newStoragePath: string | undefined;
+
+    const posterFile = formData.get("poster_file");
+    if (posterFile instanceof File && posterFile.size > 0) {
+      const uploadResult = await uploadImageToFestivalStorage(supabase, posterFile);
+      if ("error" in uploadResult) {
+        return { ok: false, error: uploadResult.error };
+      }
+      resolvedPosterUrl = uploadResult.publicUrl;
+      newStoragePath = uploadResult.storagePath;
+    }
+
+    const parsed = artistCarouselSchema.safeParse({
+      name: formData.get("name"),
+      role: formData.get("role") ?? "",
+      day_label: formData.get("day_label") ?? "",
+      poster_url: resolvedPosterUrl,
+      display_order: formData.get("display_order") ?? 0,
+      status: formData.get("status") ?? "published",
+    });
+
+    if (!parsed.success) {
+      return {
+        ok: false,
+        error: parsed.error.issues[0]?.message ?? "Invalid carousel slide data.",
+      };
+    }
+
+    const updatePayload =
+      newStoragePath !== undefined
+        ? { ...parsed.data, storage_path: newStoragePath }
+        : parsed.data;
+
+    const { error } = await supabase
+      .from("artist_carousel")
+      .update(updatePayload)
+      .eq("id", id);
+
+    if (error) {
+      return { ok: false, error: error.message };
+    }
+
+    revalidatePath("/admin");
+    revalidatePath("/admin/media");
+    revalidateTag("festival-public", "max");
+    revalidatePath("/");
+    return { ok: true };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : "Failed to update carousel slide.",
+    };
+  }
+}
+
+export async function deleteCarouselSlideAction(
+  id: string,
+  storagePath: string | null
+): Promise<ActionResult> {
+  try {
+    const { supabase } = await assertAdmin();
+
+    const { error } = await supabase
+      .from("artist_carousel")
+      .delete()
+      .eq("id", id);
+
+    if (error) {
+      return { ok: false, error: error.message };
+    }
+
+    if (storagePath) {
+      await supabase.storage.from("festival-media").remove([storagePath]);
+      await supabase.from("media_assets").delete().eq("storage_path", storagePath);
+    }
+
+    revalidatePath("/admin");
+    revalidatePath("/admin/media");
+    revalidateTag("festival-public", "max");
+    revalidatePath("/");
+    return { ok: true };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : "Failed to delete carousel slide.",
     };
   }
 }

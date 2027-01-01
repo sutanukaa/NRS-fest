@@ -84,6 +84,29 @@ export const scrapbookUploadSchema = z.object({
   year_group: z.enum(["2026", "older"]),
 });
 
+export const artistCarouselSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, "Artist name must be at least 2 characters.")
+    .max(160, "Artist name must be 160 characters or fewer."),
+  role: z.string().trim().max(200, "Role/subtitle is too long."),
+  day_label: z.string().trim().max(80, "Day label is too long."),
+  poster_url: z
+    .string()
+    .trim()
+    .min(1, "Poster image or URL is required.")
+    .refine(
+      (val) =>
+        val.startsWith("https://") ||
+        val.startsWith("http://") ||
+        val.startsWith("/"),
+      "Poster URL must be a valid http(s) URL or relative path."
+    ),
+  display_order: z.coerce.number().int().min(0).max(999).default(0),
+  status: z.enum(["draft", "published"]),
+});
+
 export function sanitizeStorageFileName(originalName: string): string {
   const cleaned = originalName
     .toLowerCase()

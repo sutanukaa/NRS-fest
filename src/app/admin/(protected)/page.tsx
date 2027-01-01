@@ -1,6 +1,10 @@
 import { Suspense } from "react";
 import { requireAdmin } from "@/lib/auth/admin";
-import type { EventRow, ScrapbookEntryRow } from "@/types/database";
+import type {
+  ArtistCarouselRow,
+  EventRow,
+  ScrapbookEntryRow,
+} from "@/types/database";
 import { SimpleAdminHub } from "@/components/admin/simple-admin-hub";
 
 async function AdminDashboardContent() {
@@ -9,6 +13,7 @@ async function AdminDashboardContent() {
   const [
     { data: events, error: eventsErr },
     { data: scrapbookEntries },
+    { data: carouselSlides },
   ] = await Promise.all([
     supabase
       .from("events")
@@ -20,6 +25,12 @@ async function AdminDashboardContent() {
       .select("*")
       .order("created_at", { ascending: false })
       .returns<ScrapbookEntryRow[]>(),
+    supabase
+      .from("artist_carousel")
+      .select("*")
+      .order("display_order", { ascending: true })
+      .order("created_at", { ascending: false })
+      .returns<ArtistCarouselRow[]>(),
   ]);
 
   return (
@@ -36,6 +47,7 @@ async function AdminDashboardContent() {
       <SimpleAdminHub
         events={events ?? []}
         scrapbookEntries={scrapbookEntries ?? []}
+        carouselSlides={carouselSlides ?? []}
       />
     </div>
   );
