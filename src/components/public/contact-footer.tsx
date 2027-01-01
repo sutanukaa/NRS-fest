@@ -343,7 +343,7 @@ export function ContactFooter({
                   <img
                     src="/images/fest-committee-logo.png"
                     alt="NRSMC Festival Committee Logo"
-                    className="h-14 w-14 rounded-full bg-white/95 object-contain p-0.5 sm:h-16 sm:w-16"
+                    className="h-14 w-auto object-contain sm:h-16"
                   />
                 </div>
                 <p className="text-xs font-bold text-lime">{brand.demoNotice}</p>

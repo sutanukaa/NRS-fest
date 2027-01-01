@@ -159,14 +159,22 @@ export function SimpleAdminHub({
 
     const formData = new FormData(form);
     startTransition(async () => {
-      const res = await createCarouselSlideAction(formData);
-      if (!res.ok) {
-        setError(res.error ?? "Failed to add carousel slide.");
-        return;
+      try {
+        const res = await createCarouselSlideAction(formData);
+        if (!res.ok) {
+          setError(res.error ?? "Failed to add carousel slide.");
+          return;
+        }
+        form.reset();
+        setSuccess("Artist added to Hero Carousel!");
+        router.refresh();
+      } catch (err) {
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Upload failed (check file size is under 5 MB)."
+        );
       }
-      form.reset();
-      setSuccess("Artist added to Hero Carousel!");
-      router.refresh();
     });
   };
 
@@ -185,13 +193,19 @@ export function SimpleAdminHub({
 
     const formData = new FormData(form);
     startTransition(async () => {
-      const res = await updateCarouselSlideAction(editingSlide.id, formData);
-      if (!res.ok) {
-        setError(res.error ?? "Failed to update carousel slide.");
-        return;
+      try {
+        const res = await updateCarouselSlideAction(editingSlide.id, formData);
+        if (!res.ok) {
+          setError(res.error ?? "Failed to update carousel slide.");
+          return;
+        }
+        setSuccess("Carousel slide updated!");
+        router.refresh();
+      } catch (err) {
+        setError(
+          err instanceof Error ? err.message : "Failed to update carousel slide."
+        );
       }
-      setSuccess("Carousel slide updated!");
-      router.refresh();
     });
   };
 

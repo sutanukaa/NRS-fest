@@ -132,7 +132,7 @@ export function StickyNavbar({
             <img
               src="/images/fest-committee-logo.png"
               alt="NRSMC Festival Committee Logo"
-              className="h-11 w-11 rounded-full bg-white/95 object-contain p-0.5 sm:h-12 sm:w-12"
+              className="h-11 w-auto object-contain sm:h-12"
             />
           </div>
         </div>
