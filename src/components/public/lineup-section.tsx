@@ -12,6 +12,7 @@ import {
   Microscope,
   Music,
   Scissors,
+  Search,
   Shirt,
   Star,
   Users,
@@ -85,6 +86,7 @@ export function LineupSection({
   onFilterChange,
 }: LineupSectionProps) {
   const [selectedEvent, setSelectedEvent] = useState<FestivalEvent | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
@@ -93,10 +95,18 @@ export function LineupSection({
   const offStageCount = publishedEvents.filter((ev) => ev.wing === "off_stage").length;
   const showsCount = publishedEvents.filter((ev) => ev.wing === "shows").length;
 
-  const filteredEvents =
-    activeFilter === "all"
-      ? publishedEvents
-      : publishedEvents.filter((ev) => ev.wing === activeFilter);
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredEvents = publishedEvents.filter((ev) => {
+    const matchesCategory = activeFilter === "all" || ev.wing === activeFilter;
+    if (!matchesCategory) return false;
+    if (!normalizedQuery) return true;
+    return (
+      ev.title.toLowerCase().includes(normalizedQuery) ||
+      ev.shortDescription.toLowerCase().includes(normalizedQuery) ||
+      ev.venue.toLowerCase().includes(normalizedQuery) ||
+      ev.wingLabel.toLowerCase().includes(normalizedQuery)
+    );
+  });
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -126,40 +136,57 @@ export function LineupSection({
             </h2>
           </div>
 
-          <div
-            role="tablist"
-            aria-label="Filter events by category"
-            className="flex flex-wrap items-center gap-2.5"
-          >
-            {[
-              { id: "all" as const, label: `ALL EVENTS (${publishedEvents.length})` },
-              { id: "on_stage" as const, label: `ON STAGE (${onStageCount})` },
-              { id: "off_stage" as const, label: `OFF STAGE (${offStageCount})` },
-              { id: "shows" as const, label: `SHOWS (${showsCount})` },
-            ].map((tab) => {
-              const isActive = activeFilter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => onFilterChange(tab.id)}
-                  className={`relative rounded-xl fest-border px-4 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider fest-shadow-sm transition-transform hover:-translate-y-0.5 active:translate-y-0 ${
-                    isActive ? "text-void" : "bg-smolder text-chrome"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="lineup-filter-pill"
-                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-[9px] bg-lime"
-                    />
-                  )}
-                  <span className="relative z-10">{tab.label}</span>
-                </button>
-              );
-            })}
+          <div className="flex flex-col gap-3 lg:items-end">
+            <div className="relative w-full sm:w-80">
+              <Search
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search events, venues..."
+                aria-label="Search events"
+                className="w-full rounded-xl fest-border bg-smolder py-2.5 pl-10 pr-4 text-xs font-bold text-chrome placeholder:text-ink-muted fest-shadow-sm focus:bg-void"
+              />
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="Filter events by category"
+              className="flex flex-wrap items-center gap-2.5"
+            >
+              {[
+                { id: "all" as const, label: `ALL EVENTS (${publishedEvents.length})` },
+                { id: "on_stage" as const, label: `ON STAGE (${onStageCount})` },
+                { id: "off_stage" as const, label: `OFF STAGE (${offStageCount})` },
+                { id: "shows" as const, label: `SHOWS (${showsCount})` },
+              ].map((tab) => {
+                const isActive = activeFilter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => onFilterChange(tab.id)}
+                    className={`relative rounded-xl fest-border px-4 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider fest-shadow-sm transition-transform hover:-translate-y-0.5 active:translate-y-0 ${
+                      isActive ? "text-void" : "bg-smolder text-chrome"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="lineup-filter-pill"
+                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-[9px] bg-lime"
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </Reveal>
 

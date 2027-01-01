@@ -214,7 +214,7 @@ export const FESTIVAL_MOCK_DATA: FestivalSiteData = {
       { id: "pin-snllt", name: "SNLLT", label: "SNLLT Lecture Theatre" },
       { id: "pin-charaka", name: "Charaka LT", label: "Charaka Lecture Theatre" },
     ],
-    zineEmail: "anamitraforwork@gmail.com",
+    zineEmail: "ecstasyzine@gmail.com",
     formTitle: "DROP A NOTE ON THE ZINE WALL",
     formSubtitle: "Questions about passes or Ecstasy events? Your note is sent directly to the committee inbox.",
     formTopics: [

@@ -40,7 +40,7 @@ export function ContactFooter({
   const [zwMessage, setZwMessage] = useState("");
   const prefersReducedMotion = useReducedMotion();
 
-  const targetEmail = contactSection.zineEmail || "anamitraforwork@gmail.com";
+  const targetEmail = contactSection.zineEmail || "ecstasyzine@gmail.com";
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
